@@ -27,7 +27,7 @@
     'aria.intro': 'Intro',
     'intro.kicker': 'Flip the switch on your night in Akita-machi.',
     'intro.headline': 'A hidden bar in Akita-machi, Tokushima — pouring late into the night.',
-    'intro.lead': 'In 1860, a delegation of samurai crossed the Pacific to America — right in the golden age of the cocktail.<br>Inspired by that voyage, Wack da.vinch. is a cocktail bar that blends Japanese and Western flavors.<br>Quiet nights or long conversations in Akita-machi — we’re open from 8 p.m. to 4 a.m.',
+    'intro.lead': 'In 1860, a delegation of samurai crossed the Pacific to America — right in the golden age of the cocktail.<br>Inspired by that voyage, WACK DA. VINCI is a cocktail bar that blends Japanese and Western flavors.<br>Quiet nights or long conversations in Akita-machi — we’re open from 8 p.m. to 4 a.m.',
     'story1.alt': 'Inside our hidden bar near Akita-machi',
     'story1.h': 'A speakeasy hideaway made for Akita-machi nights.',
     'story1.p': 'Inspired by the speakeasies — the unlicensed bars of 1920–1933 America — we opened a quiet little place tucked out of sight in December 2022. From an after-work drink to your second or third stop of the night, we make your evening in Akita-machi a little more refined.',
