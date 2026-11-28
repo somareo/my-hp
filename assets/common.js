@@ -114,7 +114,7 @@
   // スマホ下の固定予約ボタン：ヒーローや予約セクションのLINEボタンが見えている間は隠す（二重表示を防ぐ）
   function fixedCta() {
     if (!document.querySelector('.fixed-cta')) return;
-    const targets = ['.hero__btns', '#reservation'].map((s) => document.querySelector(s)).filter(Boolean);
+    const targets = Array.from(document.querySelectorAll('.hero__btns, #reservation, [data-cta-hide]'));
     const body = document.body;
     if (!targets.length || !('IntersectionObserver' in window)) { body.classList.add('cta-on'); return; }
     const visible = new Set();
@@ -123,6 +123,51 @@
       body.classList.toggle('cta-on', visible.size === 0);
     });
     targets.forEach((t) => io.observe(t));
+  }
+
+  // よくあるご質問：途中までグラデーションで見せて「続きを読む」で開く（見た目は各案の .faq__more / .faq__toggle）
+  function faqMore(chatEl) {
+    if (!chatEl) return;
+    const box = document.createElement('div');
+    box.className = 'faq__more';
+    chatEl.parentNode.insertBefore(box, chatEl);
+    box.appendChild(chatEl);
+    chatEl.id = chatEl.id || 'faq-chat';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'faq__toggle';
+    btn.setAttribute('aria-controls', chatEl.id);
+    box.appendChild(btn);
+
+    const peek = () => parseFloat(getComputedStyle(box).getPropertyValue('--faq-peek')) || 760;
+    const label = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.innerHTML = `${open ? '閉じる' : '続きを読む'}<span class="faq__toggle-icon" aria-hidden="true"></span>`;
+    };
+    const setOpen = (open, { scroll = false } = {}) => {
+      if (open) {
+        chatEl.style.maxHeight = peek() + 'px';
+        box.classList.add('is-animating');
+        box.classList.remove('is-collapsed');
+        requestAnimationFrame(() => { chatEl.style.maxHeight = chatEl.scrollHeight + 'px'; });
+        const done = () => { chatEl.style.maxHeight = ''; box.classList.remove('is-animating'); chatEl.removeEventListener('transitionend', done); };
+        if (reduced) done(); else chatEl.addEventListener('transitionend', done);
+      } else {
+        chatEl.style.maxHeight = '';
+        box.classList.add('is-collapsed');
+        if (scroll) (chatEl.closest('section') || chatEl).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+      label(open);
+    };
+
+    // 全部が収まる長さなら折りたたまない
+    if (chatEl.scrollHeight <= peek() + 120) { btn.remove(); return; }
+    setOpen(false);
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true', { scroll: true }));
+    // カテゴリーのボタンで隠れた部分に飛ぶときは先に開く
+    chatEl.addEventListener('click', (e) => {
+      if (e.target.closest('.chat-nav__chip') && box.classList.contains('is-collapsed')) setOpen(true);
+    });
   }
 
   // よくあるご質問：チャットの会話形式で描画
@@ -256,7 +301,7 @@
     slides[0].classList.add('is-active');
   }
 
-  window.XUI = { X, esc, nl, yen, bind, list, chat, carousel, reduced };
+  window.XUI = { X, esc, nl, yen, bind, list, chat, faqMore, carousel, reduced };
 
   document.addEventListener('DOMContentLoaded', () => {
     bind();
