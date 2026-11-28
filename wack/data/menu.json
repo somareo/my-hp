@@ -17,28 +17,28 @@
           "note": "柚子 × バーボン × ビター。旅立ちの一杯。",
           "note_en": "Yuzu × bourbon × bitters. A drink to set sail with.",
           "price": 1000,
-          "img": "assets/img/drink/signature_01.png"
+          "img": "assets/img/drink/signature_01.webp"
         },
         {
           "name": "Edo & Empire",
           "note": "抹茶 × ジン × ハーブの香り。和洋の境界線。",
           "note_en": "Matcha × gin × herbs. Where East meets West.",
           "price": 1000,
-          "img": "assets/img/drink/signature_02.png"
+          "img": "assets/img/drink/signature_02.webp"
         },
         {
           "name": "Black Harbor Highball",
           "note": "燻製香 × ジャパニーズウイスキー。港の夜をハイボールで。",
           "note_en": "Smoke × Japanese whisky. A harbor night in a highball.",
           "price": 1000,
-          "img": "assets/img/drink/signature_03.png"
+          "img": "assets/img/drink/signature_03.webp"
         },
         {
           "name": "Silk Road Negroni",
           "note": "山椒（または七味）× ネグローニ。スパイスの余韻。",
           "note_en": "Sansho pepper (or shichimi) × Negroni. A lingering spice.",
           "price": 1000,
-          "img": "assets/img/drink/signature_04.png"
+          "img": "assets/img/drink/signature_04.webp"
         }
       ]
     },
@@ -435,14 +435,14 @@
           "note": "ビター＆ナッツ / 食後に",
           "note_en": "Bitter chocolate & nuts / after dinner",
           "price": 1000,
-          "img": "assets/img/drink/choco.png"
+          "img": "assets/img/drink/choco.webp"
         },
         {
           "name": "Pasta (Chef’s)",
           "note": "本日のパスタ / おすすめ",
           "note_en": "Today's pasta / chef's pick",
           "price": 1000,
-          "img": "assets/img/drink/pasta.png"
+          "img": "assets/img/drink/pasta.webp"
         }
       ]
     }

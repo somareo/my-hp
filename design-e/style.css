@@ -98,7 +98,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
   border-bottom: 1px solid transparent; transition: border-color .4s;
 }
 .header.is-scrolled { border-bottom-color: var(--hair); }
-.header__logo { font: 700 16px/1 var(--display); font-variation-settings: 'wdth' 120; letter-spacing: .24em; text-decoration: none; }
+.header__logo { display: inline-flex; align-items: center; min-height: 44px; font: 700 16px/1 var(--display); font-variation-settings: 'wdth' 120; letter-spacing: .24em; text-decoration: none; }
 .header__toggle { display: grid; place-content: center; gap: 7px; width: 46px; height: 46px; border: 1px solid var(--champagne); background: transparent; cursor: pointer; position: relative; z-index: 2; }
 .header__toggle span:not(.sr-only) { display: block; width: 20px; height: 1px; background: var(--charcoal); transition: transform .4s var(--ease-out); }
 .menu-open .header__toggle span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
@@ -318,7 +318,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .footer__info dt { padding-top: .45em; font: 600 10px/1.6 var(--display); font-variation-settings: 'wdth' 118; letter-spacing: .3em; text-transform: uppercase; color: var(--champagne); }
 .footer__info dd { margin: 0; line-height: 1.95; color: #D9D0C5; }
 .footer__sns { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-.footer__sns a { display: inline-flex; align-items: center; gap: .35em; min-height: 32px; text-decoration: none; border-bottom: 1px solid rgba(201, 169, 110, .45); transition: color .3s, border-color .3s; }
+.footer__sns a { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; text-decoration: none; border-bottom: 1px solid rgba(201, 169, 110, .45); transition: color .3s, border-color .3s; }
 .footer__sns a span { font-family: var(--display); font-size: 11px; color: var(--champagne); }
 .footer__sns a:hover { color: var(--champagne-light); border-color: var(--champagne-light); }
 .footer__bottom {
@@ -326,7 +326,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
   padding-top: 20px; border-top: 1px solid rgba(207, 198, 186, .16);
   font: 500 11px/1.6 var(--display); letter-spacing: .14em; color: rgba(217, 208, 197, .7);
 }
-.footer__bottom a { padding: 6px 0; font-family: var(--sans); letter-spacing: .08em; text-decoration: none; }
+.footer__bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-family: var(--sans); letter-spacing: .08em; text-decoration: none; }
 .footer__bottom a:hover { color: var(--champagne-light); }
 .footer__bottom p { margin: 0; }
 

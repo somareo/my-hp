@@ -14,7 +14,7 @@
   };
   const KNOCKS = 3; // 何回ノックで開くか
   const KNOCK_WINDOW = 1200; // ノックの受付時間（ミリ秒）
-  const SHAKES_NEEDED = 100; // 何回振れば完成か
+  const SHAKES_NEEDED = 10; // 何回振れば完成か（本番は100回などに増やす予定）
   const SHAKE_THRESHOLD = 16; // 1回の振りとみなす加速度の変化（m/s²）
 
   const card = document.getElementById('brandLockup');

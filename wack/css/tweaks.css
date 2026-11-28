@@ -1,0 +1,26 @@
+/* スマホでの押しやすさの調整（元の styles.css は触らずに上書き） */
+
+/* 電話番号：指で押しやすい高さに。旅行者が一番押したいところ */
+.info-block a[href^="tel:"] {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem;
+  border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: rgba(255, 255, 255, .06);
+  font-variant-numeric: tabular-nums; letter-spacing: .04em; color: #fff;
+}
+.info-block a[href^="tel:"]::before { content: '☎'; font-size: .9em; opacity: .75; }
+
+/* 言語切り替え：40px 以上に */
+.lang button { min-width: 2.5rem; min-height: 2.5rem; }
+
+/* ドリンクの絞り込みチップ：44px 以上に */
+.chipbar .chip { min-height: 44px; }
+
+/* [hidden] を確実に隠す（display を上書きしているクラスがあるため） */
+[hidden] { display: none !important; }
+
+/* 日本語の改行：単語の途中で切らない（対応ブラウザのみ。非対応でも崩れない） */
+.intro-kicker, .intro-headline, .story-text h2, .section-sub, .intro-lead, .story-text p { word-break: auto-phrase; }
+.intro-kicker, .intro-headline, .story-text h2 { text-wrap: balance; }
+/* スマホでは本文の強制改行を使わず、自然に折り返す */
+@media (max-width: 600px) {
+  .intro-lead br { display: none; }
+}
