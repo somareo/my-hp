@@ -141,8 +141,6 @@
   }
 
   const local = (e) => ({ x: e.clientX - box.left, y: e.clientY - box.top });
-  sign.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') H.hover = local(e); });
-  sign.addEventListener('pointerleave', () => (H.hover = null));
 
   hit.addEventListener('pointerdown', (e) => {
     if (H.state !== 'idle') return;
@@ -197,18 +195,9 @@
       const p = H.pts[i], q = H.prev[i];
       const vx = (p.x - q.x) * 0.95, vy = (p.y - q.y) * 0.95;
       q.x = p.x; q.y = p.y;
-      const sway = reduced ? 0 : Math.sin(t * 1.2 + i * 0.3) * 0.012 * i;
-      p.x += vx + 0.02 + sway;
+      // 何もしていないときは揺らさない（引っ張ったとき・抜けたときだけ動く）
+      p.x += vx;
       p.y += vy + g;
-      // カーソルが近づくと、ほんの少しだけ持ち上がる
-      if (H.state === 'idle' && H.hover) {
-        const d = Math.hypot(H.hover.x - p.x, H.hover.y - p.y);
-        if (d < 60) {
-          const k = (1 - d / 60) * (i / N);
-          p.x += (H.hover.x - p.x) * 0.004 * k;
-          p.y -= 0.12 * k;
-        }
-      }
     }
     if (pinned) { H.pts[0].x = a.x; H.pts[0].y = a.y; }
     if (dragging) { H.pts[N - 1].x = H.ptr.x; H.pts[N - 1].y = H.ptr.y; }
