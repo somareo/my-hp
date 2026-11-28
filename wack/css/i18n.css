@@ -24,3 +24,8 @@ html[lang="en"] .intro-headline, html[lang="en"] .story-text h2 { letter-spacing
   .sticky-brand span { font-size: .98rem; letter-spacing: .03em; }
   .lang { letter-spacing: .08em; }
 }
+@media (max-width: 374px) {
+  .sticky-header { gap: .45rem; padding-left: .9rem; padding-right: .9rem; }
+  .sticky-brand { gap: .4rem; }
+  .sticky-brand span { font-size: .86rem; letter-spacing: .02em; }
+}
