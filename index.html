@@ -72,6 +72,11 @@
   .card__btn:hover { background: var(--c-accent); }
   .card__btn:hover svg { translate: 4px 0; }
 
+  .group { padding-top: clamp(8px, 2vw, 24px); }
+  .group__head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 clamp(18px, 2.4vw, 28px); padding-top: 22px; border-top: 1px solid var(--rule); }
+  .group__label { margin: 0; font: 700 12px/1 var(--display); letter-spacing: .24em; color: var(--muted); }
+  .group__title { margin: 0; font: 700 clamp(18px, 2vw, 24px)/1.3 var(--sans); }
+
   .foot { padding: 28px 0 48px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
   .foot a { color: inherit; }
 
@@ -85,7 +90,7 @@
 <main>
   <header class="top wrap">
     <h1 class="top__title">SALON XAVIL <span>— DESIGN PROPOSALS</span></h1>
-    <p class="top__sub">3パターン作ってみました。見比べてみてください。</p>
+    <p class="top__sub">サロンのHPを3パターン作ってみました。見比べてみてください。<br>下にはバーのHPも載せています。</p>
     <p class="top__note">どれも実際にスクロールしたり、タップしたりして触れます。<br>写真はまだ仮のものです（お店の写真をもらえたら差し替えます）。オーナーさんの紹介文も下書きなので、あとで見てもらえると助かります。<br>料金・住所・LINEはどの案も本物の情報です。</p>
   </header>
 
@@ -162,6 +167,35 @@
       </div>
     </li>
   </ol>
+
+  <section class="group wrap" aria-labelledby="bar-title">
+    <div class="group__head">
+      <p class="group__label">BAR</p>
+      <h2 class="group__title" id="bar-title">WACK DA. VINCI のホームページ</h2>
+    </div>
+    <ol class="cards">
+      <li class="card" style="--c-bg:#000000; --c-accent:#3A3A3A;">
+        <a class="card__preview" href="wack/" tabindex="-1" aria-hidden="true">
+          <iframe src="wack/" title="WACK DA. VINCI のプレビュー" loading="lazy" tabindex="-1"></iframe>
+        </a>
+        <div class="card__body">
+          <p class="card__id">BAR SITE</p>
+          <h2 class="card__name">WACK DA. VINCI</h2>
+          <p class="card__copy">秋田町の隠れ家バー</p>
+          <p class="card__concept">前に作ったバーのHPです。禁酒法時代のスピークイージーっぽい雰囲気で、黒をベースにしてます。ドリンクメニューのページもあります。</p>
+          <ul class="chips" aria-label="カラーパレット">
+            <li class="chip" style="--sw:#000000"><i></i>#000000</li>
+            <li class="chip" style="--sw:#FFFFFF"><i></i>#FFFFFF</li>
+          </ul>
+          <ul class="feats">
+            <li><strong>ページ</strong>：トップ、ドリンクメニュー</li>
+            <li><strong>営業</strong>：20:00–04:00（水曜定休）</li>
+          </ul>
+          <a class="card__btn" href="wack/">このサイトを見る<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </div>
+      </li>
+    </ol>
+  </section>
 </main>
 
 <footer class="foot">
