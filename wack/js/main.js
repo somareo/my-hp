@@ -37,13 +37,13 @@
       const open = () => {
         header.classList.add("nav-open");
         toggle.setAttribute("aria-expanded", "true");
-        toggle.setAttribute("aria-label", "メニューを閉じる");
+        toggle.setAttribute("aria-label", window.wackI18n ? wackI18n.t("aria.menuClose", "メニューを閉じる") : "メニューを閉じる");
       };
 
       const close = () => {
         header.classList.remove("nav-open");
         toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "メニューを開く");
+        toggle.setAttribute("aria-label", window.wackI18n ? wackI18n.t("aria.menuOpen", "メニューを開く") : "メニューを開く");
       };
 
       const isOpen = () => header.classList.contains("nav-open");

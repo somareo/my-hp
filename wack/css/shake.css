@@ -1,0 +1,52 @@
+/* 隠れ機能：SHAKE IT.（js/shake.js） */
+.brand-lockup { cursor: default; -webkit-tap-highlight-color: transparent; }
+.brand-lockup.is-knocked { animation: shkKnock .18s ease-out; }
+@keyframes shkKnock { 50% { transform: scale(.985); } }
+
+.shk-open, .shk-open body { overflow: hidden; }
+.shk {
+  position: fixed; inset: 0; z-index: 10000;
+  display: grid; place-items: center; padding: 1.2rem;
+  background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px);
+  animation: shkFade .35s ease-out;
+}
+.shk[hidden] { display: none; }
+@keyframes shkFade { from { opacity: 0; } }
+.shk__panel {
+  position: relative; width: min(22rem, 100%); padding: 2.6rem 1.6rem 2rem; text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, #1b1712, #0a0908 70%);
+  border: 1px solid rgba(214, 184, 124, .45); border-radius: var(--radius, 1.2rem);
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, .6), inset 0 0 0 6px rgba(0, 0, 0, .6), inset 0 0 0 7px rgba(214, 184, 124, .18);
+}
+.shk__close {
+  position: absolute; top: .5rem; right: .5rem; width: 2.75rem; height: 2.75rem;
+  border: 0; background: transparent; color: rgba(255, 255, 255, .7); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.shk__close:focus-visible { outline: 1px dashed rgba(214, 184, 124, .8); }
+.shk__over { margin: 0 0 .4rem; font: 500 .72rem/1 "Cinzel", serif; letter-spacing: .3em; text-transform: uppercase; color: rgba(214, 184, 124, .9); }
+.shk__title { margin: 0 0 1.2rem; font: 600 2.3rem/1 "Cinzel", serif; letter-spacing: .08em; color: #fff; }
+.shk__meter { position: relative; width: 9.5rem; aspect-ratio: 1; margin: 0 auto 1.2rem; }
+.shk__meter svg:first-child { width: 100%; height: 100%; rotate: -90deg; }
+.shk__track { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 3; }
+.shk__fill { fill: none; stroke: #d6b87c; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s ease-out; }
+.shk__shaker { position: absolute; left: 50%; top: 50%; width: 2.4rem; translate: -50% -50%; fill: none; stroke: #e9dcc0; stroke-width: 2.4; stroke-linejoin: round; transform-origin: 50% 80%; }
+.shk__shaker.is-hit { animation: shkHit .2s ease-out; }
+@keyframes shkHit { 30% { transform: rotate(-14deg) translateY(-3px); } 70% { transform: rotate(10deg); } }
+.shk__lead, .shk__hint { margin: 0; font-size: .9rem; line-height: 1.9; color: rgba(255, 255, 255, .8); }
+.shk__hint { color: rgba(255, 255, 255, .6); font-size: .82rem; }
+
+/* クーポン */
+.shk.is-poured .shk__panel { animation: shkPour .7s cubic-bezier(.16, 1, .3, 1); }
+@keyframes shkPour { from { transform: translateY(14px) scale(.97); opacity: .4; } }
+.shk__amount { margin: .6rem 0 .8rem; color: #fff; line-height: 1; }
+.shk__amount span { display: block; font: 600 3.4rem/1 "Cinzel", serif; letter-spacing: .02em; background: linear-gradient(180deg, #f6e7c4, #c9a46a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.shk__amount small { display: block; margin-top: .5rem; font: 600 1rem/1 "Cinzel", serif; letter-spacing: .5em; color: #d6b87c; }
+.shk__note { margin: 0 0 1rem; font-size: .9rem; color: rgba(255, 255, 255, .86); }
+.shk__clock { margin: 0 auto 1rem; padding: .5rem .8rem; width: fit-content; border: 1px solid rgba(214, 184, 124, .35); border-radius: .4rem; font: 500 .85rem/1.3 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; color: #e9dcc0; font-variant-numeric: tabular-nums; }
+.shk__memo { margin: 0; font-size: .68rem; line-height: 1.7; color: rgba(255, 255, 255, .45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .shk, .shk.is-poured .shk__panel { animation: none; }
+}
+.shk__count { margin: -.4rem 0 .8rem; font: 600 .85rem/1 "Cinzel", serif; letter-spacing: .12em; color: rgba(255, 255, 255, .5); font-variant-numeric: tabular-nums; }
+.shk__count b { font-size: 1.4rem; color: #e9dcc0; font-weight: 600; }

@@ -1,0 +1,26 @@
+/* 言語切り替え（JA / EN）：ヘッダー右側の小さなピル */
+.lang {
+  display: inline-flex; align-items: center; gap: .1rem; margin-left: auto;
+  padding: .2rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  font: 600 .72rem/1 "Cinzel", serif; letter-spacing: .14em;
+}
+.lang span { color: rgba(255, 255, 255, .25); font-size: .6rem; }
+.lang button {
+  min-width: 2.1rem; min-height: 2.1rem; padding: 0 .35rem; border: 0; border-radius: 999px;
+  background: transparent; color: rgba(255, 255, 255, .55); font: inherit; letter-spacing: inherit; cursor: pointer;
+  transition: background-color .25s, color .25s;
+}
+.lang button:hover { color: #fff; }
+.lang button[aria-pressed="true"] { background: rgba(255, 255, 255, .92); color: #000; }
+.lang button:focus-visible { outline: 1px dashed rgba(255, 255, 255, .8); outline-offset: 2px; }
+/* PC幅：ナビの左に、少し間をあけて */
+@media (min-width: 861px) { .lang { margin-right: .4rem; } }
+/* 英語のときは、和文用の詰めを少しゆるめる */
+html[lang="en"] .intro-headline, html[lang="en"] .story-text h2 { letter-spacing: .01em; }
+/* 狭いスマホ：店名が切れないように少しだけ詰める */
+@media (max-width: 420px) {
+  .sticky-header { gap: .6rem; }
+  .sticky-brand span { font-size: .98rem; letter-spacing: .03em; }
+  .lang { letter-spacing: .08em; }
+}

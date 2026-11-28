@@ -9,9 +9,9 @@
   --cream: #F6F0E4;   /* 面の切り替え用のクリーム */
   --champagne: #C9A96E; /* 線・飾り用 */
   --champagne-light: #E9D9B6;
-  --gold-ink: #7C5E2C; /* 文字に使う金（クリームの上でも4.5:1以上） */
+  --gold-ink: #806230; /* 文字に使う金（C案と同じ） */
   --charcoal: #2B2622;
-  --muted: #675E55;
+  --muted: #6B6259;
   --line-green: #06C755;
   --hair: rgba(201, 169, 110, .55);
 
@@ -273,12 +273,12 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .access__map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.5) sepia(.15); }
 
 /* RESERVATION ＋ FOOTER：ひと続きのチャコールの面に、金の細線と大きなサロン名 */
-.reserve, .footer { background: var(--charcoal); color: #CFC6BA; }
+.reserve, .footer { background: var(--charcoal); color: #D9D0C5; }
 .reserve { padding: clamp(80px, 12vw, 140px) 0 clamp(64px, 9vw, 112px); }
 .reserve__inner { display: grid; }
 .eyebrow--light { color: var(--champagne); }
 .eyebrow--left::after { width: 40px; }
-.reserve__title { margin: 4px 0 20px; font: 700 clamp(28px, 8vw, 52px)/1.5 var(--mincho); letter-spacing: .04em; color: var(--cream); }
+.reserve__title { margin: 4px 0 20px; font: 700 clamp(28px, 8vw, 52px)/1.5 var(--mincho); letter-spacing: .04em; color: var(--champagne-light); }
 .reserve__text { margin: 0 0 32px; font-size: 14px; line-height: 2.1; word-break: auto-phrase; }
 .reserve__text a { color: var(--champagne-light); text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .btn--champagne { background: var(--champagne); color: var(--charcoal); border: 1px solid var(--champagne); font-weight: 700; }
@@ -295,7 +295,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .footer__logo { margin: 0; line-height: 0; }
 .footer__type {
   display: block; font: 800 12.6cqi/.9 var(--display); font-variation-settings: 'wdth' 112;
-  letter-spacing: -.01em; color: var(--cream); white-space: nowrap;
+  letter-spacing: -.01em; color: var(--champagne-light); white-space: nowrap;
 }
 .footer__type .ch { display: inline-block; will-change: translate, rotate; }
 .footer__type .ch--sp { width: .26em; }
@@ -316,7 +316,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .footer__info { display: grid; gap: 24px; margin: 0 0 48px; }
 .footer__info > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; align-content: start; }
 .footer__info dt { padding-top: .45em; font: 600 10px/1.6 var(--display); font-variation-settings: 'wdth' 118; letter-spacing: .3em; text-transform: uppercase; color: var(--champagne); }
-.footer__info dd { margin: 0; line-height: 1.95; color: #E4DCD0; }
+.footer__info dd { margin: 0; line-height: 1.95; color: #D9D0C5; }
 .footer__sns { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .footer__sns a { display: inline-flex; align-items: center; gap: .35em; min-height: 32px; text-decoration: none; border-bottom: 1px solid rgba(201, 169, 110, .45); transition: color .3s, border-color .3s; }
 .footer__sns a span { font-family: var(--display); font-size: 11px; color: var(--champagne); }
@@ -324,7 +324,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .footer__bottom {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
   padding-top: 20px; border-top: 1px solid rgba(207, 198, 186, .16);
-  font: 500 11px/1.6 var(--display); letter-spacing: .14em; color: #9D9389;
+  font: 500 11px/1.6 var(--display); letter-spacing: .14em; color: rgba(217, 208, 197, .7);
 }
 .footer__bottom a { padding: 6px 0; font-family: var(--sans); letter-spacing: .08em; text-decoration: none; }
 .footer__bottom a:hover { color: var(--champagne-light); }

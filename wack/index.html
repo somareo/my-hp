@@ -25,6 +25,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/shake.css" />
+  <link rel="stylesheet" href="css/i18n.css" />
 
   <!--  構造化データ（LocalBusiness/BarOrPub） -->
   <script type="application/ld+json">
@@ -53,16 +55,16 @@
   </script>
 </head>
 
-<body>
+<body data-page="index">
   <!-- ===== Header ===== -->
-  <header class="sticky-header" id="stickyHeader" aria-label="ページナビゲーション">
-    <a class="sticky-brand" href="#top" aria-label="トップへ">
+  <header class="sticky-header" id="stickyHeader" aria-label="ページナビゲーション" data-i18n-aria="aria.header">
+    <a class="sticky-brand" href="#top" aria-label="トップへ" data-i18n-aria="aria.toTop">
       <img src="assets/img/logo.png" alt="" aria-hidden="true">
       <span>WACK DA. VINCI</span>
     </a>
 
     <button class="nav-toggle" type="button"
-            aria-label="メニューを開く"
+            aria-label="メニューを開く" data-i18n-aria="aria.menuOpen"
             aria-controls="siteNav"
             aria-expanded="false">
       <span class="nav-toggle__bar" aria-hidden="true"></span>
@@ -70,7 +72,7 @@
       <span class="nav-toggle__bar" aria-hidden="true"></span>
     </button>
 
-    <nav class="sticky-nav" id="siteNav" aria-label="セクションナビ">
+    <nav class="sticky-nav" id="siteNav" aria-label="セクションナビ" data-i18n-aria="aria.sectionNav">
       <a href="#about">About</a>
       <a href="#drinks">Drinks</a>
       <a href="#info">Access</a>
@@ -79,7 +81,7 @@
 
   <main>
     <!-- ================== HERO ================== -->
-    <section class="hero" id="top" aria-label="ファーストビュー">
+    <section class="hero" id="top" aria-label="ファーストビュー" data-i18n-aria="aria.hero">
       <img class="hero-bg" src="assets/img/1.png" alt="" aria-hidden="true">
       <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -88,19 +90,19 @@
           <div class="brand-text">
             <!--  H1にSEOワードを自然に含める（ブランドは残す） -->
             <h1 class="brand-name">Wack da.vinch.</h1>
-            <p class="brand-tag">秋田町の隠れ家バー / 深夜4時まで</p>
+            <p class="brand-tag" data-i18n="hero.tag">秋田町の隠れ家バー / 深夜4時まで</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================== INTRO ================== -->
-    <section class="intro" id="intro" aria-label="イントロ">
+    <section class="intro" id="intro" aria-label="イントロ" data-i18n-aria="aria.intro">
       <div class="intro-inner">
         <p class="intro-overline">Wack da.vinch.</p>
-        <p class="intro-kicker">秋田町で、夜のスイッチを入れる。</p>
-        <h2 class="intro-headline">徳島・秋田町の“隠れ家バー”で、深夜まで一杯を。</h2>
-        <p class="intro-lead">
+        <p class="intro-kicker" data-i18n="intro.kicker">秋田町で、夜のスイッチを入れる。</p>
+        <h2 class="intro-headline" data-i18n="intro.headline">徳島・秋田町の“隠れ家バー”で、深夜まで一杯を。</h2>
+        <p class="intro-lead" data-i18n="intro.lead">
           1860年に万延元年遣米使節として海を渡った侍たちと、カクテル黄金時代のアメリカ。<br>
           その旅にインスパイアされた Wack da.vinch. は、和と洋が絶妙にブレンドされたカクテルバー<br>
           秋田町エリアで、静かに飲みたい夜も、語りたい深夜も。20:00〜翌4:00まで営業しています。
@@ -112,11 +114,11 @@
     <section class="wrap" id="about" aria-label="About us">
       <article class="story">
         <div class="story-media">
-          <img src="assets/img/store1.png" alt="秋田町近くの隠れ家バーの店内の雰囲気">
+          <img src="assets/img/store1.png" alt="秋田町近くの隠れ家バーの店内の雰囲気" data-i18n-alt="story1.alt">
         </div>
         <div class="story-text">
-          <h2>秋田町の夜に似合う、スピークイージーの“隠れ家”。</h2>
-          <p>
+          <h2 data-i18n="story1.h">秋田町の夜に似合う、スピークイージーの“隠れ家”。</h2>
+          <p data-i18n="story1.p">
             1920〜1933年、アメリカに存在した無許可バー“スピークイージー”の空気感をヒントに、
             ひっそりと佇む一軒をつくりました（2022年12月オープン）。
             仕事終わりの一杯から、深夜の二軒目・三軒目まで——秋田町の夜を、少しだけ上質に。
@@ -126,11 +128,11 @@
 
       <article class="story story--reverse">
         <div class="story-media">
-          <img src="assets/img/store2f.png" alt="2階席の雰囲気（ゆったり座れるソファ席）">
+          <img src="assets/img/store2f.png" alt="2階席の雰囲気（ゆったり座れるソファ席）" data-i18n-alt="story2.alt">
         </div>
         <div class="story-text">
-          <h2>1階は軽やかに。2階は深く、ゆったりと。</h2>
-          <p>
+          <h2 data-i18n="story2.h">1階は軽やかに。2階は深く、ゆったりと。</h2>
+          <p data-i18n="story2.p">
             入口で迎えるのは、光を含む黒い表情の壁材と無骨な鋼板のコントラスト。
             1階はカウンターで気軽に、2階は革張りソファで会話と余韻を。
             秋田町の深夜に、落ち着いた時間を用意しています。
@@ -140,11 +142,11 @@
 
       <article class="story">
         <div class="story-media">
-          <img src="assets/img/store22.png" alt="カクテルとフード（パスタやピザ、スイーツも）">
+          <img src="assets/img/store22.png" alt="カクテルとフード（パスタやピザ、スイーツも）" data-i18n-alt="story3.alt">
         </div>
         <div class="story-text">
-          <h2>カクテルだけじゃない。フードも“夜の主役”。</h2>
-          <p>
+          <h2 data-i18n="story3.h">カクテルだけじゃない。フードも“夜の主役”。</h2>
+          <p data-i18n="story3.p">
             フレッシュフルーツのカクテル、遊び心ある演出系、ノンアルのモクテルまで。
             さらに、パスタやピザ、スイーツも揃えています。
             “秋田町で深夜まで食事もできるバー”として、軽い一皿から〆までおまかせください。
@@ -154,56 +156,56 @@
     </section>
 
     <!-- ================== DRINKS ================== -->
-    <section class="wrap" id="drinks" aria-label="ドリンク">
+    <section class="wrap" id="drinks" aria-label="ドリンク" data-i18n-aria="aria.drinks">
       <header class="section-head">
         <div class="section-head-top">
           <h2 class="section-title">Drinks</h2>
 
-          <a class="btn btn-inline" href="drink.html" aria-label="ドリンクメニューをもっと見る">
-            メニューを見る
+          <a class="btn btn-inline" href="drink.html" aria-label="ドリンクメニューをもっと見る" data-i18n-aria="drinks.more.aria">
+            <span data-i18n="drinks.more">メニューを見る</span>
           </a>
         </div>
         <!-- SEO補強の1文（検索に強いキーワードを自然に） -->
-        <p class="section-sub">秋田町の隠れ家バーで、シグネチャーカクテルと季節の一杯を。</p>
+        <p class="section-sub" data-i18n="drinks.sub">秋田町の隠れ家バーで、シグネチャーカクテルと季節の一杯を。</p>
       </header>
 
       <div class="carousel" data-carousel>
         <div class="carousel-track" data-track>
           <figure class="card">
-            <img src="assets/img/drink/signature_01.png" alt="シグネチャーカクテル（和×洋の一杯）">
+            <img src="assets/img/drink/signature_01.png" alt="シグネチャーカクテル（和×洋の一杯）" data-i18n-alt="card1.alt">
             <figcaption>Signature</figcaption>
           </figure>
           <figure class="card">
-            <img src="assets/img/drink/signature_02.png" alt="季節のカクテル（フルーツカクテル）">
+            <img src="assets/img/drink/signature_02.png" alt="季節のカクテル（フルーツカクテル）" data-i18n-alt="card2.alt">
             <figcaption>Seasonal</figcaption>
           </figure>
           <figure class="card">
-            <img src="assets/img/drink/signature_03.png" alt="演出系カクテル">
+            <img src="assets/img/drink/signature_03.png" alt="演出系カクテル" data-i18n-alt="card3.alt">
             <figcaption>Show</figcaption>
           </figure>
           <figure class="card">
-            <img src="assets/img/drink/signature_04.png" alt="モクテル（ノンアルコール）">
+            <img src="assets/img/drink/signature_04.png" alt="モクテル（ノンアルコール）" data-i18n-alt="card4.alt">
             <figcaption>Mocktail</figcaption>
           </figure>
         </div>
 
-        <button class="car-btn car-btn--prev" type="button" data-prev aria-label="前へ">‹</button>
-        <button class="car-btn car-btn--next" type="button" data-next aria-label="次へ">›</button>
-        <div class="dots" data-dots aria-label="スライド位置"></div>
+        <button class="car-btn car-btn--prev" type="button" data-prev aria-label="前へ" data-i18n-aria="aria.prev">‹</button>
+        <button class="car-btn car-btn--next" type="button" data-next aria-label="次へ" data-i18n-aria="aria.next">›</button>
+        <div class="dots" data-dots aria-label="スライド位置" data-i18n-aria="aria.dots"></div>
       </div>
     </section>
 
     <!-- ================== Information ================== -->
-    <section class="wrap" id="info" aria-label="インフォメーション">
+    <section class="wrap" id="info" aria-label="インフォメーション" data-i18n-aria="aria.info">
       <header class="section-head">
         <h2 class="section-title">Information</h2>
-        <p class="section-sub">Access / Hours（秋田町エリア・深夜営業）</p>
+        <p class="section-sub" data-i18n="info.sub">Access / Hours（秋田町エリア・深夜営業）</p>
       </header>
 
       <div class="info">
         <div class="info-brand info-map">
           <iframe
-            title="WACK DA. VINCI の地図（徳島・秋田町エリア）"
+            title="WACK DA. VINCI の地図（徳島・秋田町エリア）" data-i18n-title="info.map"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=徳島県徳島市両国橋11-2&output=embed"
@@ -216,12 +218,12 @@
           <p><a href="tel:088-679-6308">088-679-6308</a></p>
 
           <h3>Address</h3>
-          <p>徳島県徳島市両国橋11-2（秋田町エリア）</p>
+          <p data-i18n="info.address">徳島県徳島市両国橋11-2（秋田町エリア）</p>
 
           <h3>Hours</h3>
-          <p>20:00–04:00（水曜日定休日）</p>
+          <p data-i18n="info.hours">20:00–04:00（水曜日定休日）</p>
 
-          <p style="margin-top:.8rem;">
+          <p style="margin-top:.8rem;" data-i18n="info.note">
             秋田町で深夜まで営業している隠れ家バー。二軒目・三軒目の一杯にもどうぞ。
           </p>
 
@@ -236,7 +238,7 @@
             <a class="icon-link"
               href="INSTAGRAM_URL"
               target="_blank" rel="noopener"
-              aria-label="Instagram へ">
+              aria-label="Instagram へ" data-i18n-aria="info.ig">
               <!-- Instagram SVG icon -->
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Z"/>
@@ -252,7 +254,7 @@
     </section>
 
     <!-- ================== FOOTER ================== -->
-    <footer class="footer footer--img" aria-label="フッター">
+    <footer class="footer footer--img" aria-label="フッター" data-i18n-aria="aria.footer">
       <img class="footer-bg" src="assets/img/2.png" alt="" aria-hidden="true">
       <div class="footer-scrim" aria-hidden="true"></div>
 
@@ -262,6 +264,8 @@
     </footer>
   </main>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/shake.js"></script>
 </body>
 </html>

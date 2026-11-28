@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/i18n.css" />
 
   <style>
     .page{
@@ -161,14 +162,14 @@
   </style>
 </head>
 
-<body>
-  <header class="sticky-header" aria-label="ページナビゲーション">
-    <a class="sticky-brand" href="index.html#drinks" aria-label="トップへ戻る">
+<body data-page="drink">
+  <header class="sticky-header" aria-label="ページナビゲーション" data-i18n-aria="aria.header">
+    <a class="sticky-brand" href="index.html#drinks" aria-label="トップへ戻る" data-i18n-aria="aria.toTop">
       <img src="assets/img/logo.png" alt="" aria-hidden="true">
       <span>WACK DA. VINCI</span>
     </a>
 
-    <nav class="sticky-nav" aria-label="ページ操作">
+    <nav class="sticky-nav" aria-label="ページ操作" data-i18n-aria="aria.pageNav">
       <a href="index.html#drinks">Top</a>
       <a href="#menu">Menu</a>
       <a href="index.html#info">Access</a>
@@ -181,23 +182,28 @@
     </header>
 
     <!-- ✅ 検索を削除。ジャンルチップのみ -->
-    <div class="toolbar" aria-label="ジャンル絞り込み">
-      <div class="chipbar" id="chipbar" aria-label="ジャンル"></div>
+    <div class="toolbar" aria-label="ジャンル絞り込み" data-i18n-aria="aria.filter">
+      <div class="chipbar" id="chipbar" aria-label="ジャンル" data-i18n-aria="aria.category"></div>
     </div>
 
     <div class="statusline" id="statusline"></div>
 
-    <section class="menu" id="menuRoot" aria-label="ドリンクメニュー一覧"></section>
+    <section class="menu" id="menuRoot" aria-label="ドリンクメニュー一覧" data-i18n-aria="aria.menuList"></section>
 
     <div id="errorBox" class="error" hidden></div>
 
     <div style="display:flex; justify-content:center; margin-top:1.6rem;">
-      <a class="btn" href="index.html#drinks">トップに戻る</a>
+      <a class="btn" href="index.html#drinks" data-i18n="drink.back">トップに戻る</a>
     </div>
   </main>
 
+  <script src="js/i18n.js"></script>
   <script>
     // ===== 設定 =====
+    // 英語表示のときは name_en / note_en / subtitle_en を使う（無ければ日本語のまま）
+    const T = (k, ja) => (window.wackI18n ? wackI18n.t(k, ja) : ja);
+    const isEn = () => window.wackI18n && wackI18n.lang === "en";
+    const pick = (o, k) => (isEn() && o[k + "_en"]) || o[k] || "";
     const DATA_URL = "data/menu.json";
 
     const $ = (s, r=document) => r.querySelector(s);
@@ -241,7 +247,7 @@
         return b;
       };
 
-      chipbar.appendChild(makeChip("all", "すべて"));
+      chipbar.appendChild(makeChip("all", T("drink.all", "すべて")));
       for(const g of genres){
         chipbar.appendChild(makeChip(g.id, g.name));
       }
@@ -249,9 +255,9 @@
 
     function makeLines(it, forCard){
       const wrap = el("div", forCard ? "cap" : "");
-      const name = el("p", "name"); name.textContent = it.name || "";
+      const name = el("p", "name"); name.textContent = pick(it, "name");
 
-      const noteText = (it.note || "").trim();
+      const noteText = pick(it, "note").trim();
       const priceText = formatPrice(it.price);
 
       if(forCard){
@@ -313,7 +319,7 @@
         const h2 = document.createElement("h2");
         h2.textContent = genre.name || "Genre";
         const sub = document.createElement("span");
-        sub.textContent = genre.subtitle || "";
+        sub.textContent = pick(genre, "subtitle");
         head.appendChild(h2);
         head.appendChild(sub);
         article.appendChild(head);
@@ -325,7 +331,7 @@
 
             const img = document.createElement("img");
             img.src = it.img;
-            img.alt = it.name || "";
+            img.alt = pick(it, "name");
             img.loading = "lazy";
             card.appendChild(img);
 
@@ -351,12 +357,13 @@
         menuRoot.appendChild(article);
       }
 
-      const updated = rawData.meta?.updated_at ? ` / 更新: ${rawData.meta.updated_at}` : "";
+      const d = rawData.meta?.updated_at;
+      const updated = d ? T("drink.updated", " / 更新: {d}").replace("{d}", d) : "";
       const genreLabel = activeGenre === "all"
-        ? "すべて"
+        ? T("drink.all", "すべて")
         : (rawData.genres.find(g => g.id === activeGenre)?.name || activeGenre);
 
-      statusline.textContent = `表示: ${shownItems}件 / ジャンル: ${genreLabel}${updated}`;
+      statusline.textContent = T("drink.status", "表示: {n}件 / ジャンル: {g}").replace("{n}", shownItems).replace("{g}", genreLabel) + updated;
     }
 
     async function init(){
@@ -376,6 +383,13 @@
         );
       }
     }
+
+    // 言語を切り替えたら、チップとメニューを描き直す
+    document.addEventListener("wack:lang", () => {
+      if (!rawData) return;
+      buildChips(rawData.genres || []);
+      render();
+    });
 
     init();
   </script>
