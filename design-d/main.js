@@ -57,10 +57,10 @@
   const arcsG = $('.hero__arcs-g');
   const rulePath = $('[data-rule]');
 
-  const JA = 'あなたらしい美しさに、<br class="sp">そっと寄り添う。';
+  const JA = 'はじめての脱毛も、<br class="sp">気軽に相談してください。';
   const COPY = {
-    base: { ja: JA, sr: 'もっと、自分を好きになる。あなたらしい美しさに、そっと寄り添う。' },
-    free: { ja: JA, sr: 'もっと、自由な自分へ。あなたらしい美しさに、そっと寄り添う。' }
+    base: { ja: JA, sr: 'もっと、自分を好きになる。はじめての脱毛も、気軽に相談してください。' },
+    free: { ja: JA, sr: 'もっと、自由な自分へ。はじめての脱毛も、気軽に相談してください。' }
   };
   // [文字列, 揃え]  r = 右揃え / c = 字下げ。同じ文字は組み替え時に移動して再利用される
   function lines(mode) {
