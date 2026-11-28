@@ -1,5 +1,7 @@
 /* 隠れ機能：SHAKE IT.（js/shake.js） */
-.brand-lockup { cursor: default; -webkit-tap-highlight-color: transparent; }
+.brand-lockup { cursor: default; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+/* iPhone の Safari は、押せる見た目（pointer）でない要素のタップを無視することがあるため */
+@media (hover: none) { .brand-lockup { cursor: pointer; } }
 .brand-lockup.is-knocked { animation: shkKnock .18s ease-out; }
 @keyframes shkKnock { 50% { transform: scale(.985); } }
 

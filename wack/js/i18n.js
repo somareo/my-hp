@@ -72,6 +72,7 @@
     'shk.over': 'The password is…',
     'shk.lead': 'Shake your phone<br>like a cocktail shaker',
     'shk.hint': 'This one only works on a phone.<br>Open this page on your smartphone.',
+    'shk.nosensor': 'Couldn’t read any motion.<br>Turn on “Motion & Orientation” in your browser settings,<br>then reload the page.',
     'shk.denied': 'Motion access wasn’t allowed.<br>Turn it on in Settings to play.',
     'shk.cheers': 'Here’s to you.',
     'shk.note': 'Show this screen to our staff',

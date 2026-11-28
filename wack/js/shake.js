@@ -15,7 +15,8 @@
   const KNOCKS = 3; // 何回ノックで開くか
   const KNOCK_WINDOW = 1200; // ノックの受付時間（ミリ秒）
   const SHAKES_NEEDED = 10; // 何回振れば完成か（本番は100回などに増やす予定）
-  const SHAKE_THRESHOLD = 16; // 1回の振りとみなす加速度の変化（m/s²）
+  const SENSOR_JA = '揺れを読み取れませんでした。<br>ブラウザの設定で「モーションと画面の向き」を<br>オンにしてから、ページを開き直してください。';
+  const SHAKE_THRESHOLD = 12; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
 
   const card = document.getElementById('brandLockup');
   if (!card) return;
@@ -87,14 +88,25 @@
     countEl.textContent = String(count);
   }
 
+  // 揺れの強さ（重力を除いた加速度の大きさ）が一定を超えたら1回。
+  // いったん弱まるまで次は数えない（1回振るごとに1カウント）
+  let armed = true;
   function onMotion(e) {
-    const a = e.accelerationIncludingGravity || e.acceleration;
-    if (!a || a.x == null) return;
+    let m;
+    const lin = e.acceleration;
+    if (lin && lin.x != null) {
+      m = Math.hypot(lin.x, lin.y || 0, lin.z || 0);
+    } else {
+      const g = e.accelerationIncludingGravity;
+      if (!g || g.x == null) return;
+      m = Math.abs(Math.hypot(g.x, g.y || 0, g.z || 0) - 9.81);
+    }
     gotEvent = true;
-    if (last) {
-      const d = Math.hypot(a.x - last.x, a.y - last.y, a.z - last.z);
-      const now = performance.now();
-      if (d > SHAKE_THRESHOLD && now - lastHit > 110) {
+    const now = performance.now();
+    if (m < SHAKE_THRESHOLD * 0.45) armed = true;
+    if (armed && m > SHAKE_THRESHOLD && now - lastHit > 140) {
+      armed = false;
+      {
         lastHit = now;
         count++;
         setProgress();
@@ -107,7 +119,6 @@
         if (count >= SHAKES_NEEDED) done();
       }
     }
-    last = { x: a.x, y: a.y, z: a.z };
   }
 
   function listen() {
@@ -126,6 +137,10 @@
       if (!gotEvent && !root.hidden && stageCoupon.hidden) {
         lead.hidden = true;
         hint.hidden = false;
+        // スマホなのにセンサーの値が来ないとき（設定でオフなど）
+        if (window.matchMedia('(hover: none)').matches) {
+          hint.innerHTML = window.wackI18n ? wackI18n.t('shk.nosensor', SENSOR_JA) : SENSOR_JA;
+        }
       }
     }, 1500);
   }
