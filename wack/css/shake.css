@@ -60,3 +60,9 @@
 .shk-dbg { position: fixed; left: 8px; bottom: 8px; z-index: 10001; display: flex; gap: 8px; align-items: flex-end; padding: 8px 10px; background: rgba(0,0,0,.85); color: #9f9; border: 1px solid #4a4; border-radius: 6px; font: 11px/1.5 ui-monospace, Menlo, monospace; pointer-events: auto; }
 .shk-dbg pre { margin: 0; font: inherit; white-space: pre; }
 .shk-dbg button { min-height: 44px; padding: 0 12px; border: 1px solid #4a4; border-radius: 4px; background: #132; color: #9f9; font: inherit; }
+
+/* 幅の狭いスマホ（iPhone SE など）でも、案内文が狙った行数で収まるように */
+@media (max-width: 359px) {
+  .shk { padding: .6rem; }
+  .shk__panel { padding-inline: 1rem; }
+}

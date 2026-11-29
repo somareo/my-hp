@@ -1,5 +1,5 @@
 /*
- * 隠れ機能：SHAKE IT.
+ * 隠れ機能：SHAKE IT
  * トップの看板カード（WACK DA. VINCI）を4回ノック → 中から2回ノックが返ってくる
  * → もう一度4回ノック → スマホをシェイカーのように振る → 割引クーポンが出る
  *
@@ -16,7 +16,10 @@
   const KNOCK_GAP = 900; // ノックとノックの間がこれより空くと、数え直し（ミリ秒）
   const REPLY_WAIT = 6000; // 返事のあと、2回目の4回を待つ時間（ミリ秒）
   const SHAKES_NEEDED = 10; // 何回振れば完成か（本番は100回などに増やす予定）
-  const SENSOR_JA = '揺れを読み取れませんでした。<br>ブラウザの設定で「モーションと画面の向き」を<br>オンにしてから、ページを開き直してください。';
+  // センサーの値が来ないとき（Android の Chrome で「モーション センサー」がオフなど）
+  const SENSOR_JA = '揺れを読み取れませんでした。<br>Chrome の「サイトの設定」で<br>「モーション センサー」をオンにして、<br>ページを開き直してください。';
+  // iPhone で「許可しない」を選んだとき。iPhone は一度断ると、ブラウザを終了するまで聞き直してくれない
+  const DENIED_JA = '揺れを使う許可がオフになっています。<br>ブラウザを一度終了して開き直し、<br>もう一度ノックして「許可」を<br>押してください。';
   const SHAKE_THRESHOLD = 75; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
 
   const card = document.getElementById('brandLockup');
@@ -56,7 +59,7 @@
 
       <div class="shk__stage shk__stage--shake">
         <p class="shk__over" data-i18n="shk.over">合言葉は…</p>
-        <h2 class="shk__title" id="shk-title">SHAKE IT.</h2>
+        <h2 class="shk__title" id="shk-title">SHAKE IT</h2>
         <div class="shk__meter" aria-hidden="true">
           <svg viewBox="0 0 120 120">
             <circle class="shk__track" cx="60" cy="60" r="52" />
@@ -74,7 +77,7 @@
       </div>
 
       <div class="shk__stage shk__stage--coupon" hidden>
-        <p class="shk__over" data-i18n="shk.cheers">乾杯。</p>
+        <p class="shk__over" data-i18n="shk.cheers">乾杯</p>
         <p class="shk__amount"><span>${COUPON.amount}</span><small>${COUPON.label}</small></p>
         <p class="shk__note" data-i18n="shk.note">${COUPON.note}</p>
         <p class="shk__clock" aria-live="off"></p>
@@ -220,7 +223,7 @@
         .then((state) => {
           dbgState.perm = state; dbg();
           if (state === 'granted') listen();
-          else { lead.hidden = true; hint.hidden = false; hint.innerHTML = window.wackI18n ? wackI18n.t('shk.denied', '動きへのアクセスが許可されませんでした。<br>設定から許可すると遊べます。') : '動きへのアクセスが許可されませんでした。<br>設定から許可すると遊べます。'; }
+          else { lead.hidden = true; hint.hidden = false; hint.innerHTML = window.wackI18n ? wackI18n.t('shk.denied', DENIED_JA) : DENIED_JA; }
         })
         .catch((err) => { dbgState.perm = 'エラー: ' + (err && err.message); dbg(); lead.hidden = true; hint.hidden = false; });
     } else {

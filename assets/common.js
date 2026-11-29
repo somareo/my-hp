@@ -311,10 +311,54 @@
     slides[0].classList.add('is-active');
   }
 
-  window.XUI = { X, esc, nl, yen, bind, list, chat, faqMore, carousel, reduced };
+  // 文の最後の行が「い。」「ル」のように1〜2文字だけにならないよう、文末の言葉を折り返さない <span> でつなぐ
+  // （本文は普通の折り返しのまま。iPhone でも同じように効く）
+  function keepLastWords(scope) {
+    const SEL = 'p, li, dd, h1, h2, h3, blockquote, figcaption, .chat__bubble';
+    const SKIP = '[data-split], [data-logo], .menu__name, .sr-only, [aria-hidden="true"]';
+    const PUNCT = /[。、．，.,！？!?」』）)…〜：:]/;
+    const JP = /[぀-ヿ一-鿿]/;
+    const kind = (c) => (/[゠-ヿ]/.test(c) ? 'kana' : /[A-Za-z0-9'’]/.test(c) ? 'latin' : '');
+    const tail = (chars) => {
+      let i = chars.length;
+      while (i > 0 && PUNCT.test(chars[i - 1])) i--;
+      if (!chars.slice(0, i).some((c) => JP.test(c))) {
+        let words = 0;
+        while (i > 0) { if (/\s/.test(chars[i - 1]) && ++words === 2) break; i--; }
+        return i;
+      }
+      let core = 0;
+      while (i > 0 && core < 4) { i--; if (!PUNCT.test(chars[i]) && !/\s/.test(chars[i])) core++; }
+      const k = kind(chars[i]);
+      if (k) while (i > 0 && kind(chars[i - 1]) === k) i--;
+      return i;
+    };
+    (scope || document).querySelectorAll(SEL).forEach((el) => {
+      if (el.closest(SKIP) || el.querySelector('.nobr, p, li, dd, h1, h2, h3, blockquote')) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let last = null, n;
+      while ((n = walker.nextNode())) if (n.textContent.trim() && !n.parentElement.closest('.sr-only')) last = n;
+      if (!last) return;
+      const text = last.textContent;
+      const end = text.replace(/\s+$/, '');
+      const chars = Array.from(end);
+      if (chars.length < 3) return;
+      const i = tail(chars);
+      if (chars.length - i > 12 || chars.length - i < 2) return; // 長すぎると狭い画面ではみ出す
+      const span = document.createElement('span');
+      span.className = 'nobr';
+      span.style.whiteSpace = 'nowrap';
+      span.textContent = chars.slice(i).join('') + text.slice(end.length);
+      last.textContent = chars.slice(0, i).join('');
+      last.after(span);
+    });
+  }
+
+  window.XUI = { X, esc, nl, yen, bind, list, chat, faqMore, carousel, keepLastWords, reduced };
 
   document.addEventListener('DOMContentLoaded', () => {
     bind();
+    keepLastWords();
     menu();
     reveal();
     jsonLd();

@@ -31,8 +31,8 @@ a { color: inherit; }
 p { margin: 0 0 1em; }
 img { display: block; }
 h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
-/* 本文も文節で折り返し、「た。」だけが次の行に落ちないようにする */
-p, dd, blockquote, .chat__bubble { word-break: auto-phrase; text-wrap: pretty; }
+/* 本文は普通の折り返し。最後の行が1〜2文字だけにならないよう、common.js の keepLastWords で文末をつないでいる */
+p, dd, blockquote, .chat__bubble { text-wrap: pretty; }
 html { scrollbar-color: var(--champagne) var(--ivory); }
 ::selection { background: var(--champagne-light); color: var(--charcoal); }
 a { text-underline-offset: .3em; text-decoration-thickness: 1px; }
@@ -290,7 +290,7 @@ a { text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .eyebrow--left::after { width: 40px; }
 .reserve__title { margin: 2px 0 14px; font: 700 clamp(24px, 6.6vw, 40px)/1.5 var(--mincho); letter-spacing: .04em; color: var(--champagne-light); }
 .reserve__text { margin: 0 0 22px; font-size: 14px; line-height: 1.95; word-break: auto-phrase; }
-.reserve__text a { color: var(--champagne-light); text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.reserve__text a { color: var(--champagne-light); text-underline-offset: .3em; text-decoration-thickness: 1px; white-space: nowrap; }
 .btn--champagne { background: var(--champagne); color: var(--charcoal); border: 1px solid var(--champagne); font-weight: 700; }
 .btn--champagne::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--line-green); }
 .btn--champagne:hover { background: var(--champagne-light); translate: 0 -2px; }

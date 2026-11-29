@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1129f" />
-  <link rel="stylesheet" href="css/i18n.css?v=1129f" />
-  <link rel="stylesheet" href="css/tweaks.css?v=1129f" />
+  <link rel="stylesheet" href="css/styles.css?v=1129g" />
+  <link rel="stylesheet" href="css/i18n.css?v=1129g" />
+  <link rel="stylesheet" href="css/tweaks.css?v=1129g" />
 
   <style>
     .page{
@@ -197,7 +197,8 @@
     </div>
   </main>
 
-  <script src="js/i18n.js?v=1129f"></script>
+  <script src="js/i18n.js?v=1129g"></script>
+  <script src="js/nobr.js?v=1129g"></script>
   <script>
     // ===== 設定 =====
     // 英語表示のときは name_en / note_en / subtitle_en を使う（無ければ日本語のまま）
@@ -364,6 +365,8 @@
         : (rawData.genres.find(g => g.id === activeGenre)?.name || activeGenre);
 
       statusline.textContent = T("drink.status", "{g}　{n}品").replace("{n}", shownItems).replace("{g}", genreLabel) + updated;
+      // 説明文の最後の行が1〜2文字だけにならないように（js/nobr.js）
+      if (window.wackNoBreak) wackNoBreak(menuRoot);
     }
 
     async function init(){

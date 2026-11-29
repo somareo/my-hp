@@ -71,9 +71,9 @@
     'shk.over': 'The password is…',
     'shk.lead': 'Shake your phone<br>like a cocktail shaker',
     'shk.hint': 'This one only works on a phone.<br>Open this page on your smartphone.',
-    'shk.nosensor': 'Couldn’t read any motion.<br>Turn on “Motion & Orientation” in your browser settings,<br>then reload the page.',
-    'shk.denied': 'Motion access wasn’t allowed.<br>Turn it on in Settings to play.',
-    'shk.cheers': 'Here’s to you.',
+    'shk.nosensor': 'Couldn’t read any motion.<br>In Chrome’s Site settings, turn on<br>Motion sensors, then reload the page.',
+    'shk.denied': 'Motion access is turned off.<br>Quit your browser, open this page again,<br>knock again and tap Allow.',
+    'shk.cheers': 'Cheers',
     'shk.note': 'Show this screen to our staff',
     'shk.memo': '* Amount and terms (once per guest, with an order, etc.) to be set by the bar'
   };
