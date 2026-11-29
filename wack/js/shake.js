@@ -20,6 +20,26 @@
 
   const card = document.getElementById('brandLockup');
   if (!card) return;
+
+  /* ---------- 確認用（URLの最後に ?debug を付けると表示。確認が済んだら消す） ---------- */
+  const DEBUG = /[?&]debug\b/.test(location.search);
+  const dbgState = { taps: 0, perm: '-', events: 0, mode: '-', now: 0, max: 0 };
+  let dbgBox = null;
+  function dbg() {
+    if (!dbgBox) return;
+    const d = dbgState;
+    dbgBox.querySelector('pre').textContent =
+      `タップ   ${d.taps}\n許可     ${d.perm}\nセンサー ${d.events}回受信 (${d.mode})\n` +
+      `強さ     今 ${d.now.toFixed(1)} / 最大 ${d.max.toFixed(1)}\n数えた   ${typeof count === 'number' ? count : 0}回（${SHAKE_THRESHOLD}以上で1回）`;
+  }
+  if (DEBUG) {
+    dbgBox = document.createElement('div');
+    dbgBox.className = 'shk-dbg';
+    dbgBox.innerHTML = '<pre></pre><button type="button">開く</button>';
+    document.body.appendChild(dbgBox);
+    dbgBox.querySelector('button').addEventListener('click', () => open());
+    setTimeout(dbg);
+  }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- オーバーレイ ---------- */
@@ -93,15 +113,21 @@
   let armed = true;
   function onMotion(e) {
     let m;
+    dbgState.events++;
     const lin = e.acceleration;
     if (lin && lin.x != null) {
       m = Math.hypot(lin.x, lin.y || 0, lin.z || 0);
+      dbgState.mode = 'acceleration';
     } else {
       const g = e.accelerationIncludingGravity;
       if (!g || g.x == null) return;
       m = Math.abs(Math.hypot(g.x, g.y || 0, g.z || 0) - 9.81);
+      dbgState.mode = '重力込み';
     }
     gotEvent = true;
+    dbgState.now = m;
+    if (m > dbgState.max) dbgState.max = m;
+    dbg();
     const now = performance.now();
     if (m < SHAKE_THRESHOLD * 0.45) armed = true;
     if (armed && m > SHAKE_THRESHOLD && now - lastHit > 140) {
@@ -110,6 +136,7 @@
         lastHit = now;
         count++;
         setProgress();
+        dbg();
         if (!reduced) {
           shaker.classList.remove('is-hit');
           void shaker.offsetWidth;
@@ -171,6 +198,7 @@
   function open() {
     count = 0;
     last = null;
+    dbgState.events = 0; dbgState.max = 0; dbgState.now = 0;
     gotEvent = false;
     setProgress();
     lead.hidden = false;
@@ -185,13 +213,16 @@
     // iPhone（iOS 13以降）はタップの中で許可を求める必要がある
     const DM = window.DeviceMotionEvent;
     if (DM && typeof DM.requestPermission === 'function') {
+      dbgState.perm = '確認中'; dbg();
       DM.requestPermission()
         .then((state) => {
+          dbgState.perm = state; dbg();
           if (state === 'granted') listen();
           else { lead.hidden = true; hint.hidden = false; hint.innerHTML = window.wackI18n ? wackI18n.t('shk.denied', '動きへのアクセスが許可されませんでした。<br>設定から許可すると遊べます。') : '動きへのアクセスが許可されませんでした。<br>設定から許可すると遊べます。'; }
         })
-        .catch(() => { lead.hidden = true; hint.hidden = false; });
+        .catch((err) => { dbgState.perm = 'エラー: ' + (err && err.message); dbg(); lead.hidden = true; hint.hidden = false; });
     } else {
+      dbgState.perm = DM ? '不要' : 'センサー非対応'; dbg();
       listen();
     }
   }
@@ -213,6 +244,7 @@
     const now = Date.now();
     knocks = knocks.filter((t) => now - t < KNOCK_WINDOW);
     knocks.push(now);
+    dbgState.taps++; dbg();
     if (!reduced) {
       card.classList.remove('is-knocked');
       void card.offsetWidth;
