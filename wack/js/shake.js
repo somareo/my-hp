@@ -16,7 +16,7 @@
   const KNOCK_WINDOW = 1200; // ノックの受付時間（ミリ秒）
   const SHAKES_NEEDED = 10; // 何回振れば完成か（本番は100回などに増やす予定）
   const SENSOR_JA = '揺れを読み取れませんでした。<br>ブラウザの設定で「モーションと画面の向き」を<br>オンにしてから、ページを開き直してください。';
-  const SHAKE_THRESHOLD = 12; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
+  const SHAKE_THRESHOLD = 75; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
 
   const card = document.getElementById('brandLockup');
   if (!card) return;
