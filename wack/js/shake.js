@@ -67,7 +67,7 @@
             <path d="M14 30h36l-6 84H20z" />
           </svg>
         </div>
-        <p class="shk__count" aria-hidden="true"><b>0</b> / ${SHAKES_NEEDED}</p>
+        <p class="shk__count" aria-hidden="true"><b>0</b></p>
         <p class="shk__lead" aria-live="polite" data-i18n="shk.lead">スマホをシェイカーのように<br>振ってください</p>
         <p class="shk__hint" hidden data-i18n="shk.hint">この仕掛けはスマホで遊べます。<br>スマホでこのページを開いてみてください。</p>
       </div>
@@ -103,7 +103,8 @@
 
   const countEl = $('.shk__count b');
   function setProgress() {
-    const p = Math.min(1, count / SHAKES_NEEDED);
+    // 何回で完成かは見せない：振るほど少しずつ満ちていくが、最後まで満ちきらない
+    const p = 1 - Math.pow(0.92, count);
     fill.style.strokeDashoffset = String(1 - p);
     countEl.textContent = String(count);
   }
