@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1129e" />
-  <link rel="stylesheet" href="css/i18n.css?v=1129e" />
-  <link rel="stylesheet" href="css/tweaks.css?v=1129e" />
+  <link rel="stylesheet" href="css/styles.css?v=1129f" />
+  <link rel="stylesheet" href="css/i18n.css?v=1129f" />
+  <link rel="stylesheet" href="css/tweaks.css?v=1129f" />
 
   <style>
     .page{
@@ -182,7 +182,6 @@
       <h1 class="page-title">Drinks Menu</h1>
     </header>
 
-    <!-- ✅ 検索を削除。ジャンルチップのみ -->
     <div class="toolbar" aria-label="ジャンル絞り込み" data-i18n-aria="aria.filter">
       <div class="chipbar" id="chipbar" aria-label="ジャンル" data-i18n-aria="aria.category"></div>
     </div>
@@ -198,7 +197,7 @@
     </div>
   </main>
 
-  <script src="js/i18n.js?v=1129e"></script>
+  <script src="js/i18n.js?v=1129f"></script>
   <script>
     // ===== 設定 =====
     // 英語表示のときは name_en / note_en / subtitle_en を使う（無ければ日本語のまま）
@@ -359,12 +358,12 @@
       }
 
       const d = rawData.meta?.updated_at;
-      const updated = d ? T("drink.updated", " / 更新: {d}").replace("{d}", d) : "";
+      const updated = d ? T("drink.updated", "（{d} 時点）").replace("{d}", d) : "";
       const genreLabel = activeGenre === "all"
         ? T("drink.all", "すべて")
         : (rawData.genres.find(g => g.id === activeGenre)?.name || activeGenre);
 
-      statusline.textContent = T("drink.status", "表示: {n}件 / ジャンル: {g}").replace("{n}", shownItems).replace("{g}", genreLabel) + updated;
+      statusline.textContent = T("drink.status", "{g}　{n}品").replace("{n}", shownItems).replace("{g}", genreLabel) + updated;
     }
 
     async function init(){

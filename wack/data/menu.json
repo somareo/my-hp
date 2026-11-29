@@ -8,35 +8,35 @@
     {
       "id": "signature",
       "name": "Signature",
-      "subtitle": "看板カクテル",
-      "subtitle_en": "House signatures",
+      "subtitle": "店のオリジナル",
+      "subtitle_en": "Our originals",
       "items": [
         {
           "name": "Man’en Voyage (万延ボヤージュ)",
           "name_en": "Man’en Voyage",
-          "note": "柚子 × バーボン × ビター。旅立ちの一杯。",
-          "note_en": "Yuzu × bourbon × bitters. A drink to set sail with.",
+          "note": "柚子 × バーボン × ビター",
+          "note_en": "Yuzu × bourbon × bitters",
           "price": 1000,
           "img": "assets/img/drink/signature_01.webp"
         },
         {
           "name": "Edo & Empire",
-          "note": "抹茶 × ジン × ハーブの香り。和洋の境界線。",
-          "note_en": "Matcha × gin × herbs. Where East meets West.",
+          "note": "抹茶 × ジン × ハーブ",
+          "note_en": "Matcha × gin × herbs",
           "price": 1000,
           "img": "assets/img/drink/signature_02.webp"
         },
         {
           "name": "Black Harbor Highball",
-          "note": "燻製香 × ジャパニーズウイスキー。港の夜をハイボールで。",
-          "note_en": "Smoke × Japanese whisky. A harbor night in a highball.",
+          "note": "燻製の香りをつけた、国産ウイスキーのハイボール",
+          "note_en": "A smoked Japanese whisky highball",
           "price": 1000,
           "img": "assets/img/drink/signature_03.webp"
         },
         {
           "name": "Silk Road Negroni",
-          "note": "山椒（または七味）× ネグローニ。スパイスの余韻。",
-          "note_en": "Sansho pepper (or shichimi) × Negroni. A lingering spice.",
+          "note": "山椒（または七味）× ネグローニ　ピリッと辛め",
+          "note_en": "Sansho pepper (or shichimi) × Negroni, with a little heat",
           "price": 1000,
           "img": "assets/img/drink/signature_04.webp"
         }

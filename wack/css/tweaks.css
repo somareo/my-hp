@@ -24,3 +24,17 @@
 @media (max-width: 600px) {
   .intro-lead br { display: none; }
 }
+
+/* 見た目の統一（2026-11-29） */
+/* 英字の見出しは、ロゴと同じ Cinzel に揃える */
+.section-title { font-family: "Cinzel", serif; font-weight: 600; letter-spacing: .08em; }
+.intro-overline { font-family: "Cinzel", serif; font-weight: 500; font-size: .78rem; letter-spacing: .32em; color: #d6b87c; }
+/* 読み込んでいない太さ（800/900）だと、文字がにじんだ太字になるため 600 に */
+.intro-headline { font-weight: 600; line-height: 1.35; letter-spacing: .04em; }
+.story-text h2 { font-weight: 600; }
+.intro-lead { text-align: left; }
+@media (min-width: 48rem) { .intro-lead { text-align: center; } }
+/* 絞り込みボタンの文字が、ブラウザ標準のフォントになっていたので揃える */
+.chip { font-family: inherit; }
+/* 本文は文節で折り返すと行末がガタガタになるので、普通の折り返しに戻す（見出しだけ文節で） */
+.intro-lead, .story-text p, .section-sub { word-break: normal; line-break: strict; }
