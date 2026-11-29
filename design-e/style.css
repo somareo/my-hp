@@ -31,7 +31,11 @@ a { color: inherit; }
 p { margin: 0 0 1em; }
 img { display: block; }
 h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
+/* 本文も文節で折り返し、「た。」だけが次の行に落ちないようにする */
+p, dd, blockquote, .chat__bubble { word-break: auto-phrase; text-wrap: pretty; }
+html { scrollbar-color: var(--champagne) var(--ivory); }
 ::selection { background: var(--champagne-light); color: var(--charcoal); }
+a { text-underline-offset: .3em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 1.5px solid var(--gold-ink); outline-offset: 4px; }
 .sp { display: inline; }
 
@@ -144,7 +148,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .duo .frame img { height: 114%; margin-top: -7%; will-change: transform; }
 .duo__a { aspect-ratio: 4 / 3; }
 .duo__b { aspect-ratio: 2 / 3; }
-.duo__cap { grid-column: 1 / -1; margin: 4px 0 0; font-size: 11px; color: var(--muted); text-align: right; letter-spacing: .1em; }
+.duo__cap { grid-column: 1 / -1; margin: 4px 0 0; font-size: 12px; color: var(--muted); text-align: right; letter-spacing: .1em; }
 
 /* OWNER：金の二重枠の手紙 */
 .owner { background: var(--cream); }
@@ -177,6 +181,12 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .price__row dd { order: 2; margin: 0; font: 700 clamp(28px, 8vw, 38px)/1 var(--display); font-variation-settings: 'wdth' 100; letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .price__row dd small { font: 500 13px var(--sans); margin-left: .2em; }
 .menu__inc { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--muted); letter-spacing: .06em; }
+/* 2つ目のメニュー（フェイシャル）：一重の枠で、全身脱毛より一段控えめに */
+.menu--sub { margin-top: 44px; padding: 32px 22px 28px; outline: 0; background: var(--white); }
+.menu--sub .menu__name { margin-bottom: 10px; font-size: 19px; }
+.menu__text { max-width: 24em; margin: 0 auto 22px; font-size: 14px; line-height: 2; color: var(--muted); }
+.menu__btn { min-height: 50px; padding: 0 26px; font-size: 13px; }
+.menu--sub .menu__list { margin-bottom: 18px; }
 
 /* REVIEWS：カルーセル */
 .reviews { overflow: clip; }
@@ -197,7 +207,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .rv__mark { position: absolute; top: 6px; left: 20px; font: 900 64px/1 var(--mincho); color: var(--champagne); }
 .rv__tag { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--gold-ink); }
 .rv__quote { margin: 0 0 20px; flex: 1; font: 500 17px/2 var(--mincho); letter-spacing: .04em; }
-.rv__cap { font-size: 11px; color: var(--muted); }
+.rv__cap { font-size: 12px; color: var(--muted); }
 .rv__bar { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
 .rv__count { margin: 0; font: 600 14px/1 var(--display); letter-spacing: .12em; color: var(--gold-ink); white-space: nowrap; }
 .rv__progress { flex: 1; height: 1px; background: var(--hair); overflow: hidden; }
@@ -268,7 +278,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
 .access__info { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); margin: 0 0 28px; border-top: 1px solid var(--hair); }
 .access__info dt, .access__info dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--hair); line-height: 1.9; }
 .access__info dt { font: 700 13px/1.9 var(--mincho); color: var(--gold-ink); }
-.access__info small { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); line-height: 1.7; }
+.access__info small { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.7; }
 .access__map { aspect-ratio: 4 / 3; }
 .access__map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.5) sepia(.15); }
 
@@ -372,6 +382,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
   .feature:first-child { border-left: 0; }
   .feature:last-child { border-bottom: 0; }
   .menu { padding: 52px 56px 40px; }
+  .menu--sub { padding: 40px 56px 36px; }
   .rv__track { grid-auto-columns: min(560px, 58%); gap: 24px; }
   .rv__slide { padding: 66px 40px 32px; }
   .rv__quote { font-size: 20px; }

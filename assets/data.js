@@ -11,12 +11,12 @@ window.XAVIL = {
 
   name: 'Salon Xavil',
   nameKana: 'サロン ザビエル',
-  tagline: '徳島のプライベート脱毛サロン',
+  tagline: '徳島の脱毛・フェイシャルエステサロン',
   description:
-    '徳島市秋田町のプライベート脱毛サロン Salon Xavil（サロン ザビエル）。オーナー自身の悩みから生まれた、一人ひとりに寄り添う丁寧な施術と清潔な空間で、自分らしい毎日をサポートします。ご予約はLINEで受け付けています。',
+    '徳島市秋田町の脱毛・フェイシャルエステサロン Salon Xavil（サロン ザビエル）。オーナー自身の悩みから生まれた、一人ひとりに寄り添う丁寧な施術と清潔な空間で、自分らしい毎日をサポートします。ご予約はLINEで受け付けています。',
 
   links: {
-    line: 'https://line.me/R/ti/p/@697bbaih',
+    line: 'https://lin.ee/MKwJnUd', // 公式LINE（@697bbaih）の友だち追加リンク
     instagram: 'https://www.instagram.com/salon_xavil/',
     map: 'https://www.google.com/maps/search/?api=1&query=Salon%20Xavil%20%E5%BE%B3%E5%B3%B6',
     mapEmbed:
@@ -50,6 +50,15 @@ window.XAVIL = {
       { label: '学生', en: 'Student', price: 8000 }
     ],
     note: '※料金はすべて税込です。お支払いは現金のみとなります。学生料金をご利用の方は、当日学生証をお持ちください。'
+  },
+
+  // フェイシャルエステ（Instagram のプロフィールより。内容・料金はオーナー確認待ち）
+  // items に { label, price } を入れると料金表として表示。空のあいだは「LINEでお問い合わせください」
+  facial: {
+    menu: 'フェイシャルエステ',
+    body: 'お顔のお手入れもしています。内容や料金は、LINEで気軽に聞いてください。',
+    items: [],
+    draftNote: 'フェイシャルのメニュー名・料金・時間を教えてください。届いたらここに料金表として入れます。'
   },
 
   concept: {

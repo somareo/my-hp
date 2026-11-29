@@ -8,6 +8,8 @@
 (function () {
   const X = window.XAVIL;
   const root = document.documentElement.dataset.root || '';
+  // <html data-live> のページは公開用：制作メモと比較ページへのボタンを出さない
+  if (document.documentElement.hasAttribute('data-live')) X.mock = { showProposalNav: false, showDraftNotes: false };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const esc = (s) =>
@@ -38,6 +40,10 @@
     });
     s.querySelectorAll('[data-draft]').forEach((el) => {
       el.hidden = !X.mock.showDraftNotes;
+    });
+    // 公開用のときだけ出すもの（「写真はイメージです」など）
+    s.querySelectorAll('[data-live-only]').forEach((el) => {
+      el.hidden = X.mock.showDraftNotes;
     });
   }
 
@@ -87,6 +93,8 @@
       description: X.description,
       url: location.href.split('#')[0],
       sameAs: [X.links.instagram],
+      priceRange: '¥' + yen(Math.min(...X.price.items.map((p) => p.price))) + '〜',
+      openingHours: 'Mo-Su ' + X.hours.text.match(/\d{1,2}:\d{2}/g).join('-'),
       address: {
         '@type': 'PostalAddress',
         postalCode: a.postal,
@@ -96,6 +104,8 @@
         addressCountry: 'JP'
       }
     };
+    const og = document.querySelector('meta[property="og:image"]');
+    if (og) data.image = og.content;
     const s = document.createElement('script');
     s.type = 'application/ld+json';
     s.textContent = JSON.stringify(data);

@@ -22,6 +22,12 @@
     </li>`);
   list($('[data-price]'), X.price.items, (p) => `
     <div class="price__row"><dt>${esc(p.label)}</dt><dd>${yen(p.price)}<small>円</small></dd></div>`);
+  // フェイシャル：料金が決まるまでは料金表を出さず、案内文とLINEボタンだけ
+  const facialPrice = $('[data-facial-price]');
+  if (X.facial.items.length) {
+    list(facialPrice, X.facial.items, (p) => `
+      <div class="price__row"><dt>${esc(p.label)}</dt><dd>${yen(p.price)}<small>円</small></dd></div>`);
+  } else facialPrice.remove();
   list($('[data-flow]'), X.flow, (f) => `
     <li class="flow__item" data-reveal>
       <span class="flow__no" aria-hidden="true">${Number(f.no)}</span>

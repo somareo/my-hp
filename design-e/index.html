@@ -1,15 +1,26 @@
 <!doctype html>
-<html lang="ja" data-root="../">
+<html lang="ja" data-root="../" data-live>
 <head>
 <meta charset="utf-8">
+<!-- 正式公開まで検索に出さない。公開するときにこの1行を消す -->
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Salon Xavil（サロン ザビエル）｜徳島市のプライベート脱毛サロン</title>
-<meta name="description" content="徳島市秋田町のプライベート脱毛サロン Salon Xavil（サロン ザビエル）。もっと、自分を好きになる。静かなプライベート空間で、一人ひとりに寄り添う施術をお届けします。ご予約はLINEで受け付けています。">
+<title>Salon Xavil（サロン ザビエル）｜徳島市秋田町の脱毛・フェイシャルエステサロン</title>
+<meta name="description" content="徳島市秋田町の脱毛・フェイシャルエステサロン Salon Xavil（サロン ザビエル）。全身脱毛は顔とVIOも含めて約1時間。一人ひとりの肌やお悩みに合わせて、ていねいに施術します。ご予約は公式LINEからどうぞ。">
+<!-- 独自ドメインが決まったら、ここ（canonical・og:url・og:image）のURLを書き換える -->
+<link rel="canonical" href="https://somareo.github.io/my-hp/design-e/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Salon Xavil｜もっと、自分を好きになる。">
-<meta property="og:description" content="徳島・秋田町のプライベート脱毛サロン Salon Xavil。静かな空間で、あなただけの時間を。">
+<meta property="og:url" content="https://somareo.github.io/my-hp/design-e/">
+<meta property="og:site_name" content="Salon Xavil">
+<meta property="og:title" content="Salon Xavil｜徳島市秋田町の脱毛・フェイシャルエステサロン">
+<meta property="og:description" content="もっと、自分を好きになる。徳島市秋田町のプライベートサロンです。ご予約は公式LINEから。">
+<meta property="og:image" content="https://somareo.github.io/my-hp/design-e/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FCFAF5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,9 +50,9 @@
   <!-- HERO：金の額に入れた写真と、1文字ずつ現れる明朝の見出し -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
     <div class="hero__visual">
-      <figure class="hero__photo" role="img" aria-label="仮の写真：格子窓と施術ベッドのあるスパルーム（実際の店舗の写真ではありません）">
-        <img src="../assets/photos/spa-room.webp" width="1800" height="1200" alt="" fetchpriority="high" data-parallax>
-        <span class="ph-label">仮の写真</span>
+      <figure class="hero__photo" role="img" aria-label="イメージ写真：格子窓と施術ベッドのある明るい部屋">
+        <img src="../assets/photos/spa-room-1200.webp" srcset="../assets/photos/spa-room-1200.webp 1200w, ../assets/photos/spa-room.webp 1800w" sizes="(min-width: 768px) 54vw, 100vw" width="1800" height="1200" alt="" fetchpriority="high" data-parallax>
+        <span class="ph-label" data-draft>仮の写真</span>
       </figure>
       <span class="hero__badge" aria-hidden="true">Private<br>Salon<i></i>Tokushima</span>
     </div>
@@ -52,7 +63,7 @@
         <span class="sr-only">もっと、自分を好きになる。</span>
         <span class="hero__type" data-split aria-hidden="true">もっと、<br>自分を好きになる。</span>
       </h1>
-      <p class="hero__sub" data-reveal>徳島市秋田町にある<br>プライベート脱毛サロンです。</p>
+      <p class="hero__sub" data-reveal>徳島市秋田町にある、<br>脱毛とフェイシャルのプライベートサロンです。</p>
       <div class="hero__btns">
         <a class="btn btn--solid" data-link="line">LINEで予約する</a>
         <a class="btn btn--gold" href="#price">メニューを見る</a>
@@ -69,12 +80,13 @@
     </div>
     <div class="wrap duo">
       <figure class="frame duo__a" data-reveal>
-        <img src="../assets/photos/robe-tea.webp" width="1400" height="953" loading="lazy" data-drift alt="仮の写真：バスローブでお茶を飲む女性（実際の店舗・お客様の写真ではありません）">
+        <img src="../assets/photos/robe-tea-900.webp" srcset="../assets/photos/robe-tea-900.webp 900w, ../assets/photos/robe-tea.webp 1400w" sizes="(min-width: 1160px) 660px, 58vw" width="1400" height="953" loading="lazy" data-drift alt="イメージ写真：バスローブ姿でお茶を飲む女性">
       </figure>
       <figure class="frame duo__b" data-reveal>
-        <img src="../assets/photos/towels-shelf.webp" width="1100" height="1650" loading="lazy" data-drift alt="仮の写真：木の棚に置いた白いタオル（実際の店舗の写真ではありません）">
+        <img src="../assets/photos/towels-shelf-700.webp" srcset="../assets/photos/towels-shelf-700.webp 700w, ../assets/photos/towels-shelf.webp 1100w" sizes="(min-width: 1160px) 440px, 38vw" width="1100" height="1650" loading="lazy" data-drift alt="イメージ写真：木の棚に置いた白いタオル">
       </figure>
-      <p class="duo__cap">仮の写真です → あとでお店の写真に変えます</p>
+      <p class="duo__cap" data-draft>仮の写真です → あとでお店の写真に変えます</p>
+      <p class="duo__cap" data-live-only>写真はイメージです</p>
     </div>
   </section>
 
@@ -111,6 +123,14 @@
         <p class="menu__inc" data-text="price.includes"></p>
       </div>
       <p class="note" data-reveal data-text="price.note"></p>
+
+      <div class="menu menu--sub" data-reveal>
+        <p class="menu__name" data-text="facial.menu"></p>
+        <dl class="menu__list" data-facial-price></dl>
+        <p class="menu__text" data-text="facial.body"></p>
+        <a class="btn btn--gold menu__btn" data-link="line">LINEで聞いてみる</a>
+        <p class="draft" data-draft data-text="facial.draftNote"></p>
+      </div>
     </div>
   </section>
 
