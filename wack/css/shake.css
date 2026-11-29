@@ -4,6 +4,9 @@
 @media (hover: none) { .brand-lockup { cursor: pointer; } }
 .brand-lockup.is-knocked { animation: shkKnock .18s ease-out; }
 @keyframes shkKnock { 50% { transform: scale(.985); } }
+/* 中からの返事：カードが内側から押されたように少し揺れる */
+.brand-lockup.is-answer { animation: shkAnswer .26s ease-out; }
+@keyframes shkAnswer { 30% { transform: scale(1.012) translateX(1px); } 60% { transform: scale(.996) translateX(-1px); } }
 
 .shk-open, .shk-open body { overflow: hidden; }
 .shk {

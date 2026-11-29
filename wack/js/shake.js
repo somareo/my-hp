@@ -1,7 +1,7 @@
 /*
  * 隠れ機能：SHAKE IT.
- * トップの看板カード（WACK DA. VINCI）をすばやく3回タップ（＝スピークイージーの合図のノック）
- * → スマホをシェイカーのように振る → 割引クーポンが出る
+ * トップの看板カード（WACK DA. VINCI）を4回ノック → 中から2回ノックが返ってくる
+ * → もう一度4回ノック → スマホをシェイカーのように振る → 割引クーポンが出る
  *
  * 金額・文言はここだけで変えられます（条件はお店と相談して決めてください）
  */
@@ -12,8 +12,9 @@
     note: 'スタッフにこの画面を見せてください',
     memo: '※金額・利用条件（1回限り・ご注文時 など）はお店と相談して決める'
   };
-  const KNOCKS = 3; // 何回ノックで開くか
-  const KNOCK_WINDOW = 1200; // ノックの受付時間（ミリ秒）
+  const KNOCKS = 4; // 1回の合図のノック数（4回 → 返事 → 4回）
+  const KNOCK_GAP = 900; // ノックとノックの間がこれより空くと、数え直し（ミリ秒）
+  const REPLY_WAIT = 6000; // 返事のあと、2回目の4回を待つ時間（ミリ秒）
   const SHAKES_NEEDED = 10; // 何回振れば完成か（本番は100回などに増やす予定）
   const SENSOR_JA = '揺れを読み取れませんでした。<br>ブラウザの設定で「モーションと画面の向き」を<br>オンにしてから、ページを開き直してください。';
   const SHAKE_THRESHOLD = 75; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
@@ -239,21 +240,75 @@
   root.addEventListener('click', (e) => e.target === root && close());
   document.addEventListener('keydown', (e) => !root.hidden && e.key === 'Escape' && close());
 
-  /* ---------- ノック：看板カードをすばやく3回タップ ---------- */
-  let knocks = [];
+  /* ---------- ノック：4回叩く → 2回返ってくる → もう4回叩く ---------- */
+  // コンコンという音（音声ファイルは使わず、その場で作る。iPhone のマナーモード中は鳴らない）
+  let ac = null;
+  function knockSound(vol) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(190, t);
+      o.frequency.exponentialRampToValueAtTime(70, t + 0.09);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      o.connect(g).connect(ac.destination);
+      o.start(t); o.stop(t + 0.16);
+      // 木を叩いたときの「カッ」
+      const n = ac.createBufferSource();
+      const buf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.03), ac.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      n.buffer = buf;
+      const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 1.2;
+      const ng = ac.createGain(); ng.gain.value = vol * 0.5;
+      n.connect(f).connect(ng).connect(ac.destination);
+      n.start(t);
+    } catch (e) { /* 音が出せなくても動く */ }
+  }
+  function bump(cls) {
+    if (reduced) return;
+    card.classList.remove('is-knocked', 'is-answer');
+    void card.offsetWidth;
+    card.classList.add(cls);
+  }
+
+  let phase = 0; // 0:1回目の4回を待つ / 1:返事中 / 2:2回目の4回を待つ
+  let taps = 0;
+  let lastTap = 0;
+  let waitTimer = 0;
+  function reset() { phase = 0; taps = 0; clearTimeout(waitTimer); }
+
+  function reply() {
+    phase = 1;
+    // 少し間をおいて、中から「コン、コン」
+    [650, 1000].forEach((ms) => setTimeout(() => {
+      knockSound(0.9);
+      bump('is-answer');
+      if (navigator.vibrate) navigator.vibrate(30);
+    }, ms));
+    setTimeout(() => {
+      phase = 2; taps = 0;
+      waitTimer = setTimeout(reset, REPLY_WAIT);
+    }, 1250);
+  }
+
   card.addEventListener('click', () => {
+    if (phase === 1) return; // 返事を聞いている間は数えない
     const now = Date.now();
-    knocks = knocks.filter((t) => now - t < KNOCK_WINDOW);
-    knocks.push(now);
-    dbgState.taps++; dbg();
-    if (!reduced) {
-      card.classList.remove('is-knocked');
-      void card.offsetWidth;
-      card.classList.add('is-knocked');
-    }
-    if (knocks.length >= KNOCKS) {
-      knocks = [];
-      open();
-    }
+    if (now - lastTap > KNOCK_GAP) taps = 0;
+    lastTap = now;
+    taps++;
+    dbgState.taps = (phase === 2 ? KNOCKS : 0) + taps; dbg();
+    knockSound(0.35);
+    bump('is-knocked');
+    if (taps < KNOCKS) return;
+    if (phase === 0) { taps = 0; reply(); return; }
+    reset();
+    open(); // タップの中で呼ぶ（iPhone の許可はタップの中でしか聞けない）
   });
 })();
