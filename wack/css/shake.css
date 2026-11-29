@@ -18,7 +18,8 @@
 .shk[hidden] { display: none; }
 @keyframes shkFade { from { opacity: 0; } }
 .shk__panel {
-  position: relative; width: min(22rem, 100%); padding: 2.6rem 1.6rem 2rem; text-align: center;
+  position: relative; width: min(24rem, 100%); min-height: min(calc(100dvh - 2.4rem), 48rem); padding: 2.6rem 1.6rem 2rem; text-align: center;
+  display: flex; flex-direction: column; justify-content: center;
   background: radial-gradient(120% 80% at 50% 0%, #1b1712, #0a0908 70%);
   border: 1px solid rgba(214, 184, 124, .45); border-radius: var(--radius, 1.2rem);
   box-shadow: 0 2rem 4rem rgba(0, 0, 0, .6), inset 0 0 0 6px rgba(0, 0, 0, .6), inset 0 0 0 7px rgba(214, 184, 124, .18);
@@ -30,13 +31,32 @@
 .shk__close:focus-visible { outline: 1px dashed rgba(214, 184, 124, .8); }
 .shk__over { margin: 0 0 .4rem; font: 500 .72rem/1 "Cinzel", serif; letter-spacing: .3em; text-transform: uppercase; color: rgba(214, 184, 124, .9); }
 .shk__title { margin: 0 0 1.2rem; font: 600 2.3rem/1 "Cinzel", serif; letter-spacing: .08em; color: #fff; }
-.shk__meter { position: relative; width: 9.5rem; aspect-ratio: 1; margin: 0 auto 1.2rem; }
-.shk__meter svg:first-child { width: 100%; height: 100%; rotate: -90deg; }
+/* シェイカーを大きく見せる。進み具合は中の混ざり具合と数字で伝えるので、丸いゲージは出さない */
+.shk__meter { position: relative; height: min(50vh, 26rem); margin: .4rem auto 1rem; }
+.shk__meter svg:first-child { display: none; }
 .shk__track { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 3; }
 .shk__fill { fill: none; stroke: #d6b87c; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s ease-out; }
-.shk__shaker { position: absolute; left: 50%; top: 50%; width: 2.4rem; translate: -50% -50%; fill: none; stroke: #e9dcc0; stroke-width: 2.4; stroke-linejoin: round; transform-origin: 50% 80%; }
+.shk__shaker { display: block; height: 100%; width: auto; margin: 0 auto; overflow: visible; fill: none; stroke: #e9dcc0; stroke-width: 2.5px; stroke-linejoin: round; transform-origin: 50% 80%; }
+.shk__shaker path, .shk__shaker rect { vector-effect: non-scaling-stroke; }
 .shk__shaker.is-hit { animation: shkHit .2s ease-out; }
-@keyframes shkHit { 30% { transform: rotate(-14deg) translateY(-3px); } 70% { transform: rotate(10deg); } }
+@keyframes shkHit { 30% { transform: rotate(-7deg) translateY(-6px); } 70% { transform: rotate(5deg); } }
+/* 中のドリンク */
+.shk__shaker { --mix: 0; }
+.shk__liq { transform-box: view-box; transform-origin: 32px 84px; }
+.shk__shaker.is-hit .shk__liq { animation: shkSlosh .6s ease-out; }
+@keyframes shkSlosh { 20% { transform: rotate(12deg); } 50% { transform: rotate(-8deg); } 80% { transform: rotate(3deg); } }
+.shk__wave { stroke: none; animation: shkWave 2.4s linear infinite; }
+.shk__wave--top { fill: #d9a54a; }
+.shk__wave--low { fill: #8f2336; opacity: calc(1 - var(--mix) * .9); animation-direction: reverse; animation-duration: 3.1s; transition: opacity .4s; }
+.shk__wave--mix { fill: #b9603c; opacity: var(--mix); transition: opacity .4s; }
+@keyframes shkWave { to { transform: translateX(32px); } }
+.shk__ice { fill: rgba(255, 255, 255, .18); stroke: rgba(255, 255, 255, .55); stroke-width: 1px; }
+.shk__bub { fill: rgba(255, 245, 225, .75); stroke: none; animation: shkBub .9s ease-out both; }
+@keyframes shkBub { to { transform: translateY(-46px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .shk__wave, .shk__shaker.is-hit .shk__liq { animation: none; }
+}
+
 .shk__lead, .shk__hint { margin: 0; font-size: .9rem; line-height: 1.9; color: rgba(255, 255, 255, .8); }
 .shk__hint { color: rgba(255, 255, 255, .6); font-size: .82rem; }
 

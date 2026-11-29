@@ -15,12 +15,12 @@
   const KNOCKS = 4; // 1回の合図のノック数（4回 → 返事 → 4回）
   const KNOCK_GAP = 900; // ノックとノックの間がこれより空くと、数え直し（ミリ秒）
   const REPLY_WAIT = 6000; // 返事のあと、2回目の4回を待つ時間（ミリ秒）
-  const SHAKES_NEEDED = 10; // 何回振れば完成か（本番は100回などに増やす予定）
+  const SHAKES_NEEDED = 10; // 何回振れば完成か
   // センサーの値が来ないとき（Android の Chrome で「モーション センサー」がオフなど）
   const SENSOR_JA = '揺れを読み取れませんでした。<br>Chrome の「サイトの設定」で<br>「モーション センサー」をオンにして、<br>ページを開き直してください。';
   // iPhone で「許可しない」を選んだとき。iPhone は一度断ると、ブラウザを終了するまで聞き直してくれない
   const DENIED_JA = '揺れを使う許可がオフになっています。<br>ブラウザを一度終了して開き直し、<br>もう一度ノックして「許可」を<br>押してください。';
-  const SHAKE_THRESHOLD = 75; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
+  const SHAKE_THRESHOLD = 60; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
 
   const card = document.getElementById('brandLockup');
   if (!card) return;
@@ -53,6 +53,12 @@
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
   root.setAttribute('aria-labelledby', 'shk-title');
+  // 液面の波（横に流して、揺れているように見せる）
+  const wave = (y) => {
+    let d = `M-64 ${y}`;
+    for (let i = 0; i < 8; i++) d += i ? ' t16 0' : ' q8 -3 16 0';
+    return d + ' L64 120 L-64 120Z';
+  };
   root.innerHTML = `
     <div class="shk__panel">
       <button class="shk__close" type="button" aria-label="閉じる" data-i18n-aria="shk.close">×</button>
@@ -66,6 +72,17 @@
             <circle class="shk__fill" cx="60" cy="60" r="52" pathLength="1" />
           </svg>
           <svg class="shk__shaker" viewBox="0 0 64 120">
+            <clipPath id="shk-body"><path d="M15 31h34l-6 82H21z" /></clipPath>
+            <!-- 中のドリンク：上が琥珀、下が赤の2層。振るほど混ざって1色になる -->
+            <g clip-path="url(#shk-body)">
+              <g class="shk__liq">
+                <path class="shk__wave shk__wave--top" d="${wave(54)}" />
+                <path class="shk__wave shk__wave--low" d="${wave(80)}" />
+                <path class="shk__wave shk__wave--mix" d="${wave(54)}" />
+                <rect class="shk__ice" x="22" y="50" width="9" height="9" rx="1.5" />
+                <rect class="shk__ice" x="33" y="53" width="8" height="8" rx="1.5" />
+              </g>
+            </g>
             <path d="M22 6h20v10H22z" />
             <path d="M18 16h28l-4 14H22z" />
             <path d="M14 30h36l-6 84H20z" />
@@ -111,6 +128,22 @@
     const p = 1 - Math.pow(0.92, count);
     fill.style.strokeDashoffset = String(1 - p);
     countEl.textContent = String(count);
+    shaker.style.setProperty('--mix', String(Math.min(1, count / SHAKES_NEEDED)));
+  }
+
+  // 振るたびに、中で泡が立つ
+  const liq = $('.shk__liq');
+  function bubbles() {
+    for (let i = 0; i < 3; i++) {
+      const b = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      b.setAttribute('class', 'shk__bub');
+      b.setAttribute('cx', String(20 + Math.random() * 24));
+      b.setAttribute('cy', String(100 + Math.random() * 10));
+      b.setAttribute('r', String(0.9 + Math.random() * 1.1));
+      b.style.animationDelay = `${i * 70}ms`;
+      b.addEventListener('animationend', () => b.remove());
+      liq.appendChild(b);
+    }
   }
 
   // 揺れの強さ（重力を除いた加速度の大きさ）が一定を超えたら1回。
@@ -146,6 +179,7 @@
           shaker.classList.remove('is-hit');
           void shaker.offsetWidth;
           shaker.classList.add('is-hit');
+          bubbles();
         }
         if (navigator.vibrate) navigator.vibrate(12);
         if (count >= SHAKES_NEEDED) done();
