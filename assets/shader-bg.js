@@ -15,6 +15,7 @@ import {
 const COLORS = ['#FFFAF3', '#E6BCAD', '#F8EDE2', '#DDB784', '#F3DCCF'];
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const num = (v, d) => (v == null || v === '' ? d : Number(v));
 
 function mount(el) {
   const colors = (el.dataset.colors ? el.dataset.colors.split(',') : COLORS).map(getShaderColorFromString);
@@ -22,10 +23,11 @@ function mount(el) {
     new ShaderMount(el, meshGradientFragmentShader, {
       u_colors: colors,
       u_colorsCount: colors.length,
-      u_distortion: 0.85,
-      u_swirl: 0.5,
-      u_grainMixer: 0,
-      u_grainOverlay: 0.035, // ほんの少しの粒で、紙のような質感にする
+      // 揺らぎの強さ・渦・粒は data-distortion / data-swirl / data-grain で場所ごとに変えられる
+      u_distortion: num(el.dataset.distortion, 0.85),
+      u_swirl: num(el.dataset.swirl, 0.5),
+      u_grainMixer: num(el.dataset.grainMixer, 0),
+      u_grainOverlay: num(el.dataset.grain, 0.035), // ほんの少しの粒で、紙のような質感にする
       u_fit: ShaderFitOptions.cover,
       u_scale: 1,
       u_rotation: 0,
