@@ -27,6 +27,16 @@
     'aria.intro': 'Intro',
     'intro.headline': 'A cocktail bar in Akita‑machi, open until 4 a.m.',
     'intro.lead': 'In 1860, a group of samurai crossed the Pacific as Japan’s first envoys to America. Back then, America was in the golden age of the cocktail. We started from a simple question: what if they had stopped by a bar over there? So we mix Japanese and Western ingredients. Come for a quiet drink on your own, or stay late and talk.',
+    /* バーの別案（v2）だけの見出し */
+    'v2.intro.headline': 'In Akita‑machi, the night runs until 4 a.m.',
+    'v2.story1.h': 'A Prohibition‑era night, in Tokushima',
+    'v2.story2.h': 'The counter for one, upstairs for long talks',
+    'v2.story3.h': 'A warm plate beside your glass',
+    'v2.story3.p': 'Cocktails made with fresh fruit, a few fun-to-watch ones, and alcohol-free mocktails. For food, there’s pasta, pizza and desserts. Stop by for a late dinner, or something to end the night.',
+    /* バーの別案（v3）だけの文 */
+    'v3.hero.copy': 'East meets West, in a single glass',
+    'v3.ch1.h': 'The year the samurai crossed the sea',
+    'v3.ch2.h': 'The age of bars without a sign',
     'story1.alt': 'Inside the bar',
     'story1.h': 'Modeled on the speakeasies of Prohibition',
     'story1.p': 'From 1920 to 1933, alcohol was banned in America, and bars ran in secret with no sign out front. People called them speakeasies. We borrowed that feel and opened in December 2022. Drop in after work, or as your second or third stop.',

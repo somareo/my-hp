@@ -175,14 +175,11 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .footer { position: relative; overflow: hidden; padding: clamp(96px, 16vw, 180px) 0 calc(28px + env(safe-area-inset-bottom, 0px)); }
 .footer > .shader-bg { -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
 .footer__inner { position: relative; z-index: 1; container-type: inline-size; }
-/* 実物の看板の写真：ふちを煙に溶かす */
-.footer__board { position: relative; width: min(100%, 420px); margin: 0 auto 40px; }
-.footer__board img { display: block; width: 100%; height: auto; filter: sepia(.25) saturate(.9) brightness(.92) contrast(1.05);
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); }
-.footer__board::after { content: ""; position: absolute; inset: -20% -10%; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(224, 164, 88, .22), transparent); }
+.footer__name { margin: 0 0 28px; font: 600 min(11.4cqi, 120px)/1 var(--display); letter-spacing: .04em; color: rgba(244, 227, 190, .9); white-space: nowrap; }
 .footer__copy { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font: 500 12px/1 var(--display); letter-spacing: .14em; color: var(--muted); }
+
+/* 見出しは読点のところで折り返す */
+.ph { display: inline-block; }
 
 /* 言語切り替え：真鍮の色に */
 .lang { border-color: var(--line); }
