@@ -16,7 +16,6 @@
   list($('[data-features]'), X.features, (f, i) => `
     <li class="feature" data-reveal>
       <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[i % ICONS.length]}</svg></span>
-      <span class="feature__no" aria-hidden="true">${esc(f.no)}</span>
       <h3 class="feature__title">${esc(f.title)}</h3>
       <p class="feature__body">${esc(f.body)}</p>
     </li>`);
