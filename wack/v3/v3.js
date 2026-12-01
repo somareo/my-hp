@@ -2,7 +2,7 @@
  * バーの別案（v3）だけで使う小さな動き
  * - スクロールしたらヘッダーに背景を付ける
  * - .reveal を、画面に入ったときにふわっと出す
- * - 動きを減らす設定なら、船は最初からサンフランシスコに着いている
+ * - 今お店が開いているかを、日本時間で表示する（20:00〜翌4:00、水曜定休）
  */
 (function () {
   const header = document.getElementById('stickyHeader');
@@ -10,16 +10,35 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    const motion = document.querySelector('.ship__motion');
-    if (motion) {
-      motion.parentNode.setAttribute('transform', 'translate(336 78)');
-      motion.remove();
-    }
+  /* ---------- 営業中かどうか ---------- */
+  const status = document.querySelector('[data-status]');
+  const WED = 3;
+  const TEXT = {
+    ja: { open: '営業中・朝4時まで', soon: '今夜20時から', closedWed: '水曜定休・木曜20時から' },
+    en: { open: 'Open now · until 4 a.m.', soon: 'Opens tonight at 8 p.m.', closedWed: 'Closed Wednesdays · back Thu 8 p.m.' },
+  };
+  function nowInJapan() {
+    const d = new Date(Date.now() + 9 * 3600 * 1000); // UTC+9 にずらして UTC の値で読む
+    return { day: d.getUTCDay(), hour: d.getUTCHours() };
   }
+  function renderStatus() {
+    if (!status) return;
+    const { day, hour } = nowInJapan();
+    const yesterday = (day + 6) % 7;
+    const open = (hour >= 20 && day !== WED) || (hour < 4 && yesterday !== WED);
+    const t = TEXT[document.documentElement.lang === 'en' ? 'en' : 'ja'];
+    let msg = open ? t.open : t.soon;
+    if (!open && day === WED && hour >= 4) msg = t.closedWed;
+    status.classList.toggle('is-open', open);
+    status.querySelector('.status__text').textContent = msg;
+  }
+  renderStatus();
+  document.addEventListener('wack:lang', renderStatus);
+  setInterval(renderStatus, 60 * 1000);
 
+  /* ---------- 表示演出 ---------- */
   const els = document.querySelectorAll('.reveal');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !('IntersectionObserver' in window)) {
     els.forEach((el) => el.classList.add('is-in'));
     return;

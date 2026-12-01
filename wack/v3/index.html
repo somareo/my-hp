@@ -13,12 +13,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://salonxavil.com/wack/assets/img/ogp.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#F3F0EA" />
+  <meta name="theme-color" content="#0C0B0A" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1202b" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../assets/img/1.webp">
+  <link rel="stylesheet" href="style.css?v=1203b" />
   <link rel="stylesheet" href="../css/shake.css?v=1129j" />
   <link rel="stylesheet" href="../css/i18n.css?v=1129g" />
 
@@ -45,125 +46,68 @@
       <span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
     <nav class="sticky-nav" id="siteNav" aria-label="セクションナビ" data-i18n-aria="aria.sectionNav">
-      <a href="#about">Story</a>
+      <a href="#about">About</a>
       <a href="#drinks">Drinks</a>
+      <a href="#kitchen">Kitchen</a>
       <a href="#info">Access</a>
     </nav>
   </header>
 
   <main>
-    <!-- HERO：1860年の航海図。江戸からサンフランシスコへ、航路が描かれていく -->
+    <!-- HERO：ランプの灯る店内の写真に、大きな店名 -->
     <section class="hero" id="top" aria-label="ファーストビュー" data-i18n-aria="aria.hero">
-      <p class="hero__kicker"><span>Edo 1860</span><span class="hero__kicker-rule" aria-hidden="true"></span><span>Tokushima 2022</span></p>
-
-      <figure class="chart" aria-hidden="true">
-        <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <radialGradient id="landGrad" cx="50%" cy="45%" r="62%"><stop offset="55%" stop-color="#fff" /><stop offset="100%" stop-color="#000" /></radialGradient>
-            <mask id="landFade"><rect x="0" y="0" width="400" height="230" fill="url(#landGrad)" /></mask>
-            <mask id="routeMask"><path class="route__draw" d="M62 92 C 130 30, 250 26, 336 78" pathLength="1" /></mask>
-          </defs>
-          <!-- 経線と緯線 -->
-          <g class="chart__grid">
-            <path d="M0 40H400M0 90H400M0 140H400M0 190H400" />
-            <path d="M50 0V230M120 0V230M190 0V230M260 0V230M330 0V230" />
-          </g>
-          <g class="chart__deg">
-            <text x="54" y="226">140°E</text><text x="194" y="226">180°</text><text x="334" y="226">120°W</text>
-            <text x="4" y="37">40°N</text><text x="4" y="137">20°N</text>
-          </g>
-          <!-- 陸地の気配（海岸線をざっくり） -->
-          <g class="chart__lands" mask="url(#landFade)">
-            <path class="chart__land" d="M14 26 C 36 46, 58 78, 56 100 C 54 120, 42 142, 26 164 C 36 140, 44 118, 43 100 C 41 80, 28 54, 14 26 Z" />
-            <path class="chart__land" d="M22 170 c 7 4 9 13 4 20 c -7 -4 -9 -13 -4 -20 Z" />
-            <path class="chart__land" d="M400 14 C 378 28, 356 56, 349 86 C 345 106, 351 128, 363 148 C 373 166, 381 192, 386 230 L 400 230 Z" />
-          </g>
-          <!-- 航路 -->
-          <path class="route" d="M62 92 C 130 30, 250 26, 336 78" mask="url(#routeMask)" />
-          <circle class="port" cx="62" cy="92" r="3.2" />
-          <circle class="port" cx="336" cy="78" r="3.2" />
-          <text class="chart__port" x="66" y="112">江戸 EDO</text>
-          <text class="chart__port chart__port--end" x="332" y="100">SAN FRANCISCO</text>
-          <text class="chart__sea" x="200" y="150">Pacific Ocean</text>
-          <text class="chart__sea chart__sea--ja" x="200" y="168">太 平 洋</text>
-          <!-- 船（航路にそって進む） -->
-          <g class="ship">
-            <path d="M-6 0 L6 0 L4 3 L-4 3 Z M0 0 V-9 M0 -9 L5 -3 L0 -3" />
-            <animateMotion class="ship__motion" dur="6.1s" begin="0s" fill="freeze" keyPoints="0;0;1" keyTimes="0;0.1;1" calcMode="spline" keySplines="0 0 1 1;.45 0 .25 1" path="M62 92 C 130 30, 250 26, 336 78" />
-          </g>
-        </svg>
-      </figure>
-
-      <div class="brand-lockup title" id="brandLockup">
-        <h1 class="brand-name title__name">Wack <em>da.</em> Vinci</h1>
-        <p class="title__copy" data-i18n="v3.hero.copy"><span class="ph">和と洋が、</span><span class="ph">一杯で出会う</span></p>
-        <p class="title__tag" data-i18n="hero.tag">徳島・秋田町　20:00 – 4:00</p>
+      <img class="hero__photo" src="../assets/img/1.webp" alt="" aria-hidden="true" width="1179" height="1047" fetchpriority="high">
+      <div class="hero__inner wrap">
+        <p class="status" data-status aria-live="polite"><span class="status__dot" aria-hidden="true"></span><span class="status__text">20:00 – 4:00</span></p>
+        <div class="brand-lockup title" id="brandLockup">
+          <h1 class="brand-name title__name">Wack <em>da.</em> Vinci</h1>
+        </div>
+        <div class="hero__foot">
+          <p class="hero__copy" data-i18n="v2.intro.headline"><span class="ph">秋田町の夜は、</span><span class="ph">朝4時まで続く</span></p>
+          <p class="hero__tag" data-i18n="hero.tag">徳島・秋田町　20:00 – 4:00</p>
+        </div>
       </div>
     </section>
 
-    <!-- LOG：1860 → 1920 → 今夜。年代順に物語が進む -->
-    <section class="log" id="about" aria-label="イントロ" data-i18n-aria="aria.intro">
-      <article class="entry wrap">
-        <header class="entry__head reveal">
-          <span class="entry__no">01</span>
-          <p class="entry__year">1860</p>
-          <p class="entry__place">Pacific Ocean · 太平洋</p>
-        </header>
-        <div class="entry__body">
-          <h2 class="entry__title reveal" data-i18n="v3.ch1.h"><span class="ph">侍たちが、</span><span class="ph">海を渡った年</span></h2>
-          <p class="entry__text reveal" data-i18n="intro.lead">1860年、侍たちが使節団として太平洋を渡りました。そのころのアメリカは、ちょうどカクテルの黄金時代です。あの侍たちが向こうのバーで飲んでいたら、という想像から、和と洋を合わせたカクテルを作っています。ひとりで静かに飲む日も、遅くまで話し込む日も、どうぞ。</p>
-        </div>
-      </article>
-
-      <article class="entry wrap">
-        <header class="entry__head reveal">
-          <span class="entry__no">02</span>
-          <p class="entry__year">1920–1933</p>
-          <p class="entry__place">America · アメリカ</p>
-        </header>
-        <div class="entry__body">
-          <h2 class="entry__title reveal" data-i18n="v3.ch2.h"><span class="ph">看板のない、</span><span class="ph">酒場の時代</span></h2>
-          <figure class="photo reveal"><img src="../assets/img/store1.webp" alt="店内の様子" data-i18n-alt="story1.alt" width="667" height="443" loading="lazy"></figure>
-          <p class="entry__text reveal" data-i18n="story1.p">1920〜1933年のアメリカでは、お酒が禁止されていて、看板を出さずにこっそり営業する酒場がありました。スピークイージーと呼ばれた店です。その雰囲気をまねて、2022年12月に開けました。仕事帰りの一杯でも、二軒目、三軒目でも気軽にどうぞ。</p>
-        </div>
-      </article>
-
-      <article class="entry wrap">
-        <header class="entry__head reveal">
-          <span class="entry__no">03</span>
-          <p class="entry__year">Tonight</p>
-          <p class="entry__place">Akita‑machi · 秋田町</p>
-        </header>
-        <div class="entry__body">
-          <h2 class="entry__title reveal" data-i18n="v2.intro.headline"><span class="ph">秋田町の夜は、</span><span class="ph">朝4時まで続く</span></h2>
-          <div class="pair">
-            <section class="pair__item reveal">
-              <figure class="photo"><img src="../assets/img/store2f.webp" alt="2階のソファ席" data-i18n-alt="story2.alt" width="673" height="448" loading="lazy"></figure>
-              <h3 data-i18n="v2.story2.h"><span class="ph">ひとりならカウンター、</span><span class="ph">語らうなら2階へ</span></h3>
-              <p data-i18n="story2.p">入口まわりは、光を少し返す黒い壁と鉄板で仕上げました。1階のカウンターは、ひとりでも座りやすい席です。2階は革のソファなので、ゆっくり話したいときはこちらへ。</p>
-            </section>
-            <section class="pair__item reveal">
-              <figure class="photo"><img src="../assets/img/store22.webp" alt="カクテルと料理" data-i18n-alt="story3.alt" width="669" height="444" loading="lazy"></figure>
-              <h3 data-i18n="v2.story3.h"><span class="ph">グラスの隣に、</span><span class="ph">温かいひと皿</span></h3>
-              <p data-i18n="v2.story3.p">カクテルは、生のフルーツを使ったもの、見た目で楽しめるもの、ノンアルコールのモクテルまであります。料理はパスタやピザ、デザートも。遅めの夕食にも、飲んだあとの〆にもどうぞ。</p>
-            </section>
-          </div>
-        </div>
-      </article>
+    <!-- ABOUT：大きな文で、店の考え方を -->
+    <section class="about" id="about" aria-label="イントロ" data-i18n-aria="aria.intro">
+      <div class="wrap">
+        <p class="label reveal">About</p>
+        <p class="about__lead reveal" data-i18n="intro.lead">1860年、侍たちが使節団として太平洋を渡りました。そのころのアメリカは、ちょうどカクテルの黄金時代です。あの侍たちが向こうのバーで飲んでいたら、という想像から、和と洋を合わせたカクテルを作っています。ひとりで静かに飲む日も、遅くまで話し込む日も、どうぞ。</p>
+      </div>
     </section>
 
-    <!-- DRINKS：標本のように並ぶカクテル -->
+    <!-- ROOMS：店内の2つの場所 -->
+    <section class="rooms" aria-label="店内">
+      <div class="wrap rooms__grid">
+        <article class="room reveal">
+          <figure class="room__media"><img src="../assets/img/store1.webp" alt="店内の様子" data-i18n-alt="story1.alt" width="667" height="443" loading="lazy"></figure>
+          <p class="room__no">01</p>
+          <h2 class="room__title" data-i18n="v3.ch2.h"><span class="ph">看板のない、</span><span class="ph">酒場の時代</span></h2>
+          <p class="room__text" data-i18n="story1.p">1920〜1933年のアメリカでは、お酒が禁止されていて、看板を出さずにこっそり営業する酒場がありました。スピークイージーと呼ばれた店です。その雰囲気をまねて、2022年12月に開けました。仕事帰りの一杯でも、二軒目、三軒目でも気軽にどうぞ。</p>
+        </article>
+        <article class="room reveal">
+          <figure class="room__media"><img src="../assets/img/store2f.webp" alt="2階のソファ席" data-i18n-alt="story2.alt" width="673" height="448" loading="lazy"></figure>
+          <p class="room__no">02</p>
+          <h2 class="room__title" data-i18n="v2.story2.h"><span class="ph">ひとりならカウンター、</span><span class="ph">語らうなら2階へ</span></h2>
+          <p class="room__text" data-i18n="story2.p">入口まわりは、光を少し返す黒い壁と鉄板で仕上げました。1階のカウンターは、ひとりでも座りやすい席です。2階は革のソファなので、ゆっくり話したいときはこちらへ。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DRINKS -->
     <section class="drinks" id="drinks" aria-label="ドリンク" data-i18n-aria="aria.drinks">
       <div class="wrap drinks__head">
-        <h2 class="section-title reveal">Drinks</h2>
+        <p class="label reveal">Drinks</p>
+        <h2 class="section-title reveal">Signature <em>cocktails</em></h2>
         <p class="drinks__sub reveal" data-i18n="drinks.sub">店のオリジナルと、季節のフルーツを使ったカクテル</p>
       </div>
       <div class="carousel wrap" data-carousel>
         <div class="carousel-track" data-track>
-          <figure class="card"><img src="../assets/img/drink/signature_01.webp" alt="オリジナルカクテル" data-i18n-alt="card1.alt" loading="lazy"><figcaption><span class="card__no">No. 1</span>Signature</figcaption></figure>
-          <figure class="card"><img src="../assets/img/drink/signature_02.webp" alt="季節のフルーツカクテル" data-i18n-alt="card2.alt" loading="lazy"><figcaption><span class="card__no">No. 2</span>Seasonal</figcaption></figure>
-          <figure class="card"><img src="../assets/img/drink/signature_03.webp" alt="見た目で楽しむカクテル" data-i18n-alt="card3.alt" loading="lazy"><figcaption><span class="card__no">No. 3</span>Show</figcaption></figure>
-          <figure class="card"><img src="../assets/img/drink/signature_04.webp" alt="モクテル（ノンアルコール）" data-i18n-alt="card4.alt" loading="lazy"><figcaption><span class="card__no">No. 4</span>Mocktail</figcaption></figure>
+          <figure class="card"><img src="../assets/img/drink/signature_01.webp" alt="オリジナルカクテル" data-i18n-alt="card1.alt" loading="lazy"><figcaption><span>Signature</span><span class="card__no">01</span></figcaption></figure>
+          <figure class="card"><img src="../assets/img/drink/signature_02.webp" alt="季節のフルーツカクテル" data-i18n-alt="card2.alt" loading="lazy"><figcaption><span>Seasonal</span><span class="card__no">02</span></figcaption></figure>
+          <figure class="card"><img src="../assets/img/drink/signature_03.webp" alt="見た目で楽しむカクテル" data-i18n-alt="card3.alt" loading="lazy"><figcaption><span>Show</span><span class="card__no">03</span></figcaption></figure>
+          <figure class="card"><img src="../assets/img/drink/signature_04.webp" alt="モクテル（ノンアルコール）" data-i18n-alt="card4.alt" loading="lazy"><figcaption><span>Mocktail</span><span class="card__no">04</span></figcaption></figure>
         </div>
         <div class="carousel__bar">
           <div class="dots" data-dots aria-label="スライド位置" data-i18n-aria="aria.dots"></div>
@@ -176,19 +120,33 @@
       </div>
     </section>
 
-    <!-- INFORMATION：航海日誌の一頁のような枠 -->
+    <!-- KITCHEN：料理 -->
+    <section class="kitchen" id="kitchen" aria-label="料理">
+      <div class="wrap kitchen__grid">
+        <div class="kitchen__text">
+          <p class="label reveal">Kitchen</p>
+          <h2 class="kitchen__title reveal" data-i18n="v2.story3.h"><span class="ph">グラスの隣に、</span><span class="ph">温かいひと皿</span></h2>
+          <p class="kitchen__body reveal" data-i18n="v2.story3.p">カクテルは、生のフルーツを使ったもの、見た目で楽しめるもの、ノンアルコールのモクテルまであります。料理はパスタやピザ、デザートも。遅めの夕食にも、飲んだあとの〆にもどうぞ。</p>
+        </div>
+        <figure class="kitchen__main reveal"><img src="../assets/img/drink/pasta.webp" alt="パスタ" width="751" height="495" loading="lazy"></figure>
+        <figure class="kitchen__sub reveal"><img src="../assets/img/drink/choco.webp" alt="デザート" width="753" height="516" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- INFORMATION -->
     <section class="info" id="info" aria-label="インフォメーション" data-i18n-aria="aria.info">
       <div class="wrap info__grid">
-        <div class="info__card reveal">
-          <h2 class="section-title">Information</h2>
-          <p class="info__sub" data-i18n="info.sub">場所と営業時間</p>
-          <dl class="info__list">
+        <div class="info__text">
+          <p class="label reveal">Access</p>
+          <h2 class="section-title reveal">Information</h2>
+          <p class="info__sub reveal" data-i18n="info.sub">場所と営業時間</p>
+          <dl class="info__list reveal">
             <div><dt>Hours</dt><dd data-i18n="info.hours">20:00〜翌4:00　水曜定休</dd></div>
             <div><dt>Address</dt><dd data-i18n="info.address">徳島県徳島市両国橋11-2（秋田町）</dd></div>
             <div><dt>Phone</dt><dd><a class="tel" href="tel:088-679-6308">088-679-6308</a></dd></div>
           </dl>
-          <p class="info__note" data-i18n="info.note">日付が変わってからでも入れます。</p>
-          <div class="info__actions">
+          <p class="info__note reveal" data-i18n="info.note">日付が変わってからでも入れます。</p>
+          <div class="info__actions reveal">
             <a class="btn" href="https://www.google.com/maps?q=徳島県徳島市両国橋11-2" target="_blank" rel="noopener">Open Map<span class="btn__arrow" aria-hidden="true">↗</span></a>
             <a class="icon-link" href="https://www.instagram.com/wack_da.vinci/" target="_blank" rel="noopener" aria-label="Instagram へ" data-i18n-aria="info.ig">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -206,20 +164,20 @@
       </div>
     </section>
 
-    <!-- FOOTER：墨の帯に店名。航路の終わりは徳島 -->
+    <!-- FOOTER -->
     <footer class="footer" aria-label="フッター" data-i18n-aria="aria.footer">
       <div class="wrap footer__inner">
-        <p class="footer__route" aria-hidden="true"><span>Akita‑machi, Tokushima</span><span class="footer__dash"></span><span>20:00 – 4:00</span></p>
+        <p class="footer__line" aria-hidden="true"><span>Akita‑machi, Tokushima</span><span class="footer__dash"></span><span>20:00 – 4:00</span></p>
         <p class="footer__name" aria-hidden="true">Wack <em>da.</em> Vinci</p>
         <p class="footer__copy">© WACK DA. VINCI</p>
       </div>
     </footer>
   </main>
 
-  <script src="../js/i18n.js?v=1201b"></script>
+  <script src="../js/i18n.js?v=1203a"></script>
   <script src="../js/nobr.js?v=1129g"></script>
   <script src="../js/main.js?v=1129g"></script>
   <script src="../js/shake.js?v=1129j"></script>
-  <script src="v3.js?v=1201a"></script>
+  <script src="v3.js?v=1203a"></script>
 </body>
 </html>

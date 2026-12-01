@@ -34,8 +34,6 @@
     'v2.story3.h': 'A warm plate beside your glass',
     'v2.story3.p': 'Cocktails made with fresh fruit, a few fun-to-watch ones, and alcohol-free mocktails. For food, there’s pasta, pizza and desserts. Stop by for a late dinner, or something to end the night.',
     /* バーの別案（v3）だけの文 */
-    'v3.hero.copy': 'East meets West, in a single glass',
-    'v3.ch1.h': 'The year the samurai crossed the sea',
     'v3.ch2.h': 'The age of bars without a sign',
     'story1.alt': 'Inside the bar',
     'story1.h': 'Modeled on the speakeasies of Prohibition',
