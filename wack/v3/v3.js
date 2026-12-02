@@ -14,8 +14,8 @@
   const status = document.querySelector('[data-status]');
   const WED = 3;
   const TEXT = {
-    ja: { open: '営業中・朝4時まで', soon: '今夜20時から', closedWed: '水曜定休・木曜20時から' },
-    en: { open: 'Open now · until 4 a.m.', soon: 'Opens tonight at 8 p.m.', closedWed: 'Closed Wednesdays · back Thu 8 p.m.' },
+    ja: { label: '本日', open: '営業中　朝4時まで', soon: '20時から', closedWed: '定休日　木曜20時から' },
+    en: { label: 'Tonight', open: 'Open until 4 a.m.', soon: 'Opens at 8 p.m.', closedWed: 'Closed · back Thursday 8 p.m.' },
   };
   function nowInJapan() {
     const d = new Date(Date.now() + 9 * 3600 * 1000); // UTC+9 にずらして UTC の値で読む
@@ -30,6 +30,7 @@
     let msg = open ? t.open : t.soon;
     if (!open && day === WED && hour >= 4) msg = t.closedWed;
     status.classList.toggle('is-open', open);
+    status.querySelector('.status__label').textContent = t.label;
     status.querySelector('.status__text').textContent = msg;
   }
   renderStatus();
