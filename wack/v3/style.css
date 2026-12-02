@@ -1,16 +1,16 @@
 /* WACK DA. VINCI — v3「ランプの灯る夜」
- * 黒の地に、写真と大きな文字だけで見せる。差し色は朱をひとつだけ
- * 英字は Instrument Serif と Inter Tight、和文は見出しが明朝・本文がゴシック · mobile first
+ * 黒の地に、写真と大きな文字だけで見せる。差し色は黒みのある深い赤をひとつだけ（大きな文字と線にだけ使う）
+ * 英字は碑文のような大文字のローマン体 Marcellus SC と Inter Tight、和文は見出しが明朝・本文がゴシック · mobile first
  */
 :root {
   --bg: #0C0B0A;
   --bg-2: #151311;
   --text: #EEE9E1;
   --muted: #A39B90;  /* 黒の上で 7.4:1 */
-  --accent: #DE5E44; /* 黒の上で 5.2:1 */
+  --accent: #8C2A22;  /* 黒みのある深い赤。黒の上で 2.4:1 なので、大きな文字と線だけ */
   --line: rgba(238, 233, 225, .14);
 
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --roman: 'Marcellus SC', 'Times New Roman', serif;
   --sans: 'Inter Tight', 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
   --jp: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
   --mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
@@ -22,22 +22,22 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: #3a3632 var(--bg); }
 html, body { overflow-x: clip; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/2 var(--jp); letter-spacing: .03em; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/2 var(--jp); letter-spacing: .04em; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .3em; }
 p { margin: 0 0 1em; }
-em { font-style: italic; }
+em { font-style: normal; }
 h1, h2, h3 { margin: 0; font-weight: inherit; word-break: auto-phrase; text-wrap: balance; }
 p, dd { text-wrap: pretty; line-break: strict; }
-::selection { background: var(--accent); color: #fff; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--text); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
 .wrap { width: min(1200px, 100%); margin: 0 auto; padding-inline: var(--gutter); }
 .ph { display: inline-block; }
 .label { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; font: 600 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
 .label::before { content: ''; width: 22px; height: 1px; background: var(--accent); }
-.section-title { font: 400 clamp(46px, 13vw, 96px)/.95 var(--serif); letter-spacing: -.02em; }
+.section-title { font: 400 clamp(34px, 9.4vw, 72px)/1.1 var(--roman); letter-spacing: .04em; }
 .section-title em { color: var(--accent); }
 
 /* ボタン：明るい丸いボタン */
@@ -77,7 +77,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
   clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .5s var(--ease-out), visibility 0s .5s;
 }
 .nav-open .sticky-nav { clip-path: inset(0); visibility: visible; transition: clip-path .5s var(--ease-out), visibility 0s; }
-.sticky-nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 34px/1 var(--serif); text-decoration: none; }
+.sticky-nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 26px/1 var(--roman); letter-spacing: .1em; text-decoration: none; }
 
 /* HERO：店内の写真を一面に */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
@@ -107,7 +107,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 
 /* 店名（ここを4回ノックすると隠れ機能） */
 .title { display: block; }
-.title__name { font: 400 clamp(68px, 20.5vw, 232px)/.86 var(--serif); letter-spacing: -.03em; white-space: nowrap; margin-left: -.04em; }
+.title__name { font: 400 clamp(36px, 11.6vw, 148px)/1 var(--roman); letter-spacing: .02em; white-space: nowrap; }
 .title__name em { color: var(--accent); }
 .hero__foot { display: grid; gap: 6px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .hero__copy { margin: 0; font: 500 clamp(17px, 4.6vw, 22px)/1.6 var(--mincho); letter-spacing: .12em; }
@@ -123,7 +123,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .room__media { margin: 0 0 22px; overflow: hidden; border-radius: 4px; background: var(--bg-2); }
 .room__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: scale 1.4s var(--ease-out); }
 .room:hover .room__media img { scale: 1.04; }
-.room__no { margin: 0 0 8px; font: 400 15px/1 var(--serif); font-style: italic; color: var(--accent); }
+.room__no { margin: 0 0 10px; font: 400 15px/1 var(--roman); letter-spacing: .18em; color: var(--muted); }
 .room__title { margin-bottom: 14px; font: 700 clamp(21px, 5.8vw, 28px)/1.6 var(--mincho); letter-spacing: .05em; }
 .room__text { max-width: 32em; margin: 0; color: var(--muted); }
 
@@ -139,7 +139,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .carousel-track::-webkit-scrollbar { display: none; }
 .card { margin: 0; scroll-snap-align: start; }
 .card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
-.card figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 14px 2px 0; font: 400 26px/1 var(--serif); }
+.card figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 14px 2px 0; font: 400 19px/1 var(--roman); letter-spacing: .08em; }
 .card__no { font: 500 11px/1 var(--sans); letter-spacing: .16em; color: var(--muted); }
 .carousel__bar { display: flex; align-items: center; gap: 8px; margin-top: 22px; }
 .dots { display: flex; gap: 8px; margin-right: auto; }
@@ -171,7 +171,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .info__list dt { padding-top: .45em; font: 600 11px/1.6 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .info__list dd { margin: 0; line-height: 1.9; }
 .tel { display: inline-flex; align-items: center; min-height: 44px; font: 500 17px/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
-.info__note { color: var(--accent); font-size: 14px; }
+.info__note { color: var(--text); font-size: 15px; }
 .info__actions { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
 .icon-link { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(238, 233, 225, .4); border-radius: 50%; color: var(--text); transition: background-color .3s, color .3s; }
 .icon-link:hover { background: var(--text); color: var(--bg); }
@@ -184,7 +184,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .footer__inner { container-type: inline-size; }
 .footer__line { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font: 500 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .footer__dash { flex: 1; max-width: 120px; height: 1px; background: var(--accent); }
-.footer__name { margin: 0 0 30px; font: 400 min(19cqi, 230px)/.9 var(--serif); letter-spacing: -.03em; white-space: nowrap; }
+.footer__name { margin: 0 0 30px; font: 400 min(10.4cqi, 150px)/1 var(--roman); letter-spacing: .02em; white-space: nowrap; }
 .footer__name em { color: var(--accent); }
 .footer__copy { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font: 500 11px/1 var(--sans); letter-spacing: .16em; color: var(--muted); }
 
