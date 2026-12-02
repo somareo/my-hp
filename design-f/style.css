@@ -242,10 +242,13 @@ html { scrollbar-color: var(--rose) var(--paper); }
 .flow__body { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.9; }
 
 /* FAQ：チャット */
-.faq { --chat-top: 70px; --faq-peek: 640px; }
+.faq { position: relative; overflow: clip; --chat-top: 70px; --faq-peek: 640px; }
+.faq__wrap, .access__grid { position: relative; z-index: 1; }
+/* よくある質問・アクセスのゆっくり動く背景：上下の端は前後の部分に溶かす */
+.faq > .shader-bg, .access > .shader-bg { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
 .faq__wrap { max-width: 760px; }
 .faq__lead { color: var(--muted); margin: -16px 0 28px; line-height: 2; text-align: center; }
-.chat-nav { background: var(--paper); }
+.chat-nav { background: rgba(255, 252, 248, .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .chat-nav__chip { border: 1px solid var(--hair); border-radius: 999px; background: var(--white); color: var(--ink); letter-spacing: .08em; transition: background-color .3s, border-color .3s; }
 .chat-nav__chip:hover { background: var(--blush); border-color: var(--rose); }
 .chat__day { gap: 14px; align-items: center; color: var(--rose-ink); font: 700 12px/1 var(--mincho); letter-spacing: .14em; }
@@ -262,10 +265,8 @@ html { scrollbar-color: var(--rose) var(--paper); }
 .faq__more.is-collapsed [data-faq] { max-height: var(--faq-peek); }
 .faq__more.is-collapsed [data-faq], .faq__more.is-animating [data-faq] { overflow: clip; }
 .faq__more [data-faq] { transition: max-height .7s var(--ease-in-out); }
-.faq__more.is-collapsed::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 64px; height: 180px; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255, 252, 248, 0), var(--paper) 85%);
-}
+/* 続きは、文字そのものを下に向かって透かして消す（動く背景の上でも帯にならない） */
+.faq__more.is-collapsed [data-faq] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent 92%); mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent 92%); }
 .faq__toggle {
   display: flex; align-items: center; justify-content: center; gap: .8em; width: 100%; min-height: 56px; margin-top: 8px;
   border-radius: 999px; background: var(--white); color: var(--ink); border: 1px solid rgba(150, 89, 74, .45);
@@ -278,7 +279,7 @@ html { scrollbar-color: var(--rose) var(--paper); }
 .faq__toggle[aria-expanded="true"] .faq__toggle-icon::after { rotate: 0deg; }
 
 /* ACCESS */
-.access { background: linear-gradient(to bottom, var(--paper), var(--cream)); }
+.access { position: relative; overflow: hidden; background: linear-gradient(to bottom, var(--paper), var(--cream)); }
 .access__grid { display: grid; gap: 32px; }
 .access__info { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); margin: 0 0 28px; border-top: 1px solid var(--hair); }
 .access__info dt, .access__info dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--hair); line-height: 1.9; }
