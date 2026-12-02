@@ -224,7 +224,10 @@ html { scrollbar-color: var(--rose) var(--paper); }
 .rv .i-play path { fill: currentColor; stroke: none; }
 
 /* FLOW：ローズの線でつないだステップ（スクロールで線が伸びる） */
-.flow { background: var(--cream); }
+/* 上下の端は前後の白に合わせ、真ん中だけクリームに（境目を作らない） */
+.flow { position: relative; overflow: hidden; background: linear-gradient(to bottom, var(--paper), var(--cream) 30%, var(--cream) 70%, var(--paper)); }
+.flow > .shader-bg { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); }
+.flow__grid { position: relative; z-index: 1; }
 .flow__wrap { position: relative; max-width: 560px; }
 .flow__line { position: absolute; left: 25px; top: 26px; bottom: 26px; width: 1px; background: var(--hair); }
 .flow__line i { position: absolute; inset: 0; background: var(--rose-ink); transform-origin: top; transform: scaleY(var(--draw, 0)); }
