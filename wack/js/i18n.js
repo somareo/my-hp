@@ -34,7 +34,7 @@
     'v2.story3.h': 'A warm plate beside your glass',
     'v2.story3.p': 'Cocktails made with fresh fruit, a few fun-to-watch ones, and alcohol-free mocktails. For food, there’s pasta, pizza and desserts. Stop by for a late dinner, or something to end the night.',
     /* バーの別案（v3）だけの文 */
-    'v3.ch2.h': 'The age of bars without a sign',
+    'v3.room1.h': 'Another night, behind the door',
     'story1.alt': 'Inside the bar',
     'story1.h': 'Modeled on the speakeasies of Prohibition',
     'story1.p': 'From 1920 to 1933, alcohol was banned in America, and bars ran in secret with no sign out front. People called them speakeasies. We borrowed that feel and opened in December 2022. Drop in after work, or as your second or third stop.',
