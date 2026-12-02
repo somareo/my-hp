@@ -295,7 +295,7 @@ html { scrollbar-color: var(--rose) var(--paper); }
 .reserve__text a { color: var(--rose-ink); white-space: nowrap; }
 
 /* FOOTER：クリームの地に、大きなサロン名。「X」から一本だけ毛が生えている */
-.footer { padding: 0 0 calc(96px + env(safe-area-inset-bottom, 0px)); background: var(--cream); font-size: 13px; overflow: hidden; }
+.footer { padding: 0 0 calc(28px + env(safe-area-inset-bottom, 0px)); background: var(--cream); font-size: 13px; overflow: hidden; }
 .sign { position: relative; padding: clamp(36px, 5vw, 56px) 0 clamp(36px, 5vw, 52px); container-type: inline-size; }
 .footer__logo { margin: 0; line-height: 0; }
 .footer__type {
@@ -332,14 +332,6 @@ html { scrollbar-color: var(--rose) var(--paper); }
 .footer__bottom a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer__bottom a:hover { color: var(--rose-ink); }
 .footer__bottom p { margin: 0; font: 500 14px/1 var(--latin); }
-
-.fixed-cta {
-  position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40;
-  display: flex; align-items: center; justify-content: center; gap: .7em; min-height: 56px; border-radius: 999px;
-  background: var(--ink); color: var(--paper);
-  font: 500 15px/1 var(--sans); letter-spacing: .14em; text-decoration: none; box-shadow: 0 16px 32px -16px rgba(46, 38, 33, .7);
-}
-.fixed-cta::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--line-green); }
 
 /* SECRET：光の封筒のようなカード */
 .secret { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(46, 38, 33, .35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
@@ -394,7 +386,6 @@ html { scrollbar-color: var(--rose) var(--paper); }
   .header__nav a:not(.header__cta):hover { color: var(--rose-ink); }
   .header__nav .header__cta { margin: 0 0 0 12px; padding: 14px 22px; font-size: 13px; }
   .header__nav .header__cta:hover { background: #463A33; }
-  .fixed-cta { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; translate: none; filter: none; }
@@ -403,5 +394,5 @@ html { scrollbar-color: var(--rose) var(--paper); }
 
 /* 最初の画面と予約の段：隣の段との境目を、地の色へなじませる */
 .hero > .shader-bg { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
-.reserve { background: linear-gradient(to bottom, var(--paper), var(--cream)); }
+.reserve { background: var(--cream); } /* 前のアクセス（下端がクリーム）と後ろのフッター（クリーム）に合わせる */
 .reserve > .shader-bg { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
