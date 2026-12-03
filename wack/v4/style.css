@@ -217,6 +217,6 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .smoke canvas, .paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* 写真のヒーローの下端（黒）から、煙の背景へ境目なくつなぐ */
 .about::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(120px, 20vw, 220px); background: linear-gradient(var(--bg), rgba(12, 11, 10, 0)); pointer-events: none; z-index: -2; }
-/* 紙の質感：ページ全体（写真・文字も含む）の上に、ヘッダーの下に重ねる。明るい繊維だけを、うっすら足す */
-.paper { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; mix-blend-mode: screen; transition: opacity 1.2s ease; }
-.paper.is-live { opacity: .1; }
+/* 紙の質感：ページ全体（写真・文字も含む）の上に、ヘッダーの下に重ねる。グレーの紙を overlay で重ね、凹凸の明暗だけを移す */
+.paper { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; mix-blend-mode: overlay; transition: opacity 1.2s ease; }
+.paper.is-live { opacity: .75; }
