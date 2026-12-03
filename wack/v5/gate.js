@@ -3,7 +3,7 @@
  * - 扉を2回タップ（ノック）すると、観音開きの扉が奥へ開いてサイトに入る
  * - 1回目は扉が小さく揺れるだけ（案内の文字は出さない）。間が空きすぎたら数え直し
  * - キーボードでは Enter / Space 1回で開く
- * - 扉が開く音（きしみ・うなり）だけをその場で合成して鳴らす（ノックは無音）
+ * - 扉が開くときの低いうなり（重い扉が動く音と空気）だけをその場で合成して鳴らす（ノック・きしみは無音）
  */
 (function () {
   const gate = document.getElementById('gate');
@@ -120,7 +120,6 @@
   function playOpen() {
     const c = audio(); if (!c) return;
     const t = c.currentTime + 0.01;
-    creak(c, t + 0.05, 1.7);
     rumble(c, t, 2.1);
   }
 
