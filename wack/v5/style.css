@@ -267,11 +267,14 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .gate__opening::before {
   content: ''; position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 32.26% 32.26% 0 0; background: #070302;
 }
-/* 扉の奥から漏れる灯り（開くと強くなる） */
+/* 扉の奥の店内（開くと見えてくる） */
 .gate__glow {
   position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 32.26% 32.26% 0 0; pointer-events: none;
-  background: radial-gradient(ellipse 60% 70% at 50% 62%, #FFD9A0 0%, #E8964A 35%, #7A2E12 70%, #1A0805 100%);
-  opacity: 0; transition: opacity 1.2s ease .2s;
+  /* 扉の向こうに、店内（v3 のトップ写真）が見える。オレンジの光ではなく、ランプの灯る店そのもの */
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 55%, transparent 40%, rgba(0,0,0,.7) 100%),
+    url("../assets/img/1.webp") 54% 50% / cover;
+  opacity: 0; transition: opacity 1s ease .15s;
 }
 /* 扉の板：写真の木目に、板の継ぎ目・上からの灯り・端の陰を重ねる */
 .gate__leaf {
