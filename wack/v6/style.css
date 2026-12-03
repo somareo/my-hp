@@ -282,14 +282,16 @@ p, dd { text-wrap: pretty; line-break: strict; }
   position: absolute; top: 0; bottom: 0; width: 50%;
   transform-style: preserve-3d; will-change: transform;
   transition: transform 1.7s cubic-bezier(.55, 0, .2, 1);
+  /* 磨いた濃いウォールナットの板。上からの灯りが塗装（ニス）に細く映り込む */
   background:
-    linear-gradient(180deg, rgba(255, 190, 130, .08) 0%, transparent 35%, rgba(0,0,0,.4) 100%),
-    linear-gradient(rgba(0, 0, 0, .12), rgba(0, 0, 0, .12)),
-    url("img/wood-black.webp") 0 0 / 200% auto;
+    linear-gradient(180deg, rgba(255, 196, 140, .1) 0%, transparent 32%, rgba(0,0,0,.42) 100%),
+    radial-gradient(ellipse 40% 55% at 50% 30%, rgba(255, 214, 170, .1), transparent 70%),
+    linear-gradient(rgba(10, 6, 4, .38), rgba(10, 6, 4, .38)),
+    url("img/wood-walnut.webp") 0 0 / 200% auto;
   box-shadow: inset 0 0 30px rgba(0,0,0,.55), inset 0 10px 24px rgba(0,0,0,.6);
 }
-.gate__leaf--l { z-index: 2; left: 0; transform-origin: 0 50%; border-top-left-radius: 100% 32.26%; background-position: 0 0, 0 0, 0 0; }
-.gate__leaf--r { z-index: 1; right: 0; transform-origin: 100% 50%; border-top-right-radius: 100% 32.26%; background-position: 0 0, 0 0, 100% 0; }
+.gate__leaf--l { z-index: 2; left: 0; transform-origin: 0 50%; border-top-left-radius: 100% 32.26%; background-position: 0 0, 100% 0, 0 0, 0 0; }
+.gate__leaf--r { z-index: 1; right: 0; transform-origin: 100% 50%; border-top-right-radius: 100% 32.26%; background-position: 0 0, 0 0, 0 0, 100% 0; }
 /* 合わせ目の金具（右の扉の左端） */
 .gate__leaf--r::before {
   content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 2.6%; z-index: 1;
@@ -391,7 +393,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
   position: absolute; left: calc(var(--fw) * -.185); top: calc(var(--fw) * .066); width: calc(var(--fw) * .37); aspect-ratio: 1.42;
   padding: calc(var(--fw) * .014); border-radius: 3px;
   /* 木の枠（扉と同じ黒い木） */
-  background: linear-gradient(135deg, rgba(255,220,180,.12), transparent 40%, rgba(0,0,0,.4)), url("img/wood-black.webp") 30% 40% / 260% auto;
+  background: linear-gradient(135deg, rgba(255,220,180,.12), transparent 40%, rgba(0,0,0,.4)), url("img/wood-walnut.webp") 30% 40% / 260% auto;
   box-shadow: 0 10px 18px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.8), inset 0 0 0 1px rgba(0,0,0,.6);
 }
 .gate__board::before, .gate__board::after {
