@@ -379,7 +379,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .gate__hang {
   /* リングの下端（＝吊り位置）を原点にする */
   position: absolute; z-index: 3; top: calc(44% + var(--fw) * .052); right: 17.5%; width: 0; height: 0;
-  transform-origin: 0 0; rotate: -2deg;
+  transform-origin: 0 0; rotate: -2deg; scale: .66; /* 黒板は小さめ */
   animation: signSway 4.6s ease-in-out infinite alternate;
 }
 .gate__twine { position: absolute; left: calc(var(--fw) * -.17); top: 0; width: calc(var(--fw) * .34); height: calc(var(--fw) * .07); overflow: visible; filter: drop-shadow(0 1px 1px rgba(0,0,0,.8)); }
