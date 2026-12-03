@@ -288,8 +288,8 @@ p, dd { text-wrap: pretty; line-break: strict; }
     url("img/wood-black.webp") 0 0 / 200% auto;
   box-shadow: inset 0 0 30px rgba(0,0,0,.55), inset 0 10px 24px rgba(0,0,0,.6);
 }
-.gate__leaf--l { left: 0; transform-origin: 0 50%; border-top-left-radius: 100% 32.26%; background-position: 0 0, 0 0, 0 0; }
-.gate__leaf--r { right: 0; transform-origin: 100% 50%; border-top-right-radius: 100% 32.26%; background-position: 0 0, 0 0, 100% 0; }
+.gate__leaf--l { z-index: 2; left: 0; transform-origin: 0 50%; border-top-left-radius: 100% 32.26%; background-position: 0 0, 0 0, 0 0; }
+.gate__leaf--r { z-index: 1; right: 0; transform-origin: 100% 50%; border-top-right-radius: 100% 32.26%; background-position: 0 0, 0 0, 100% 0; }
 /* 合わせ目の金具（右の扉の左端） */
 .gate__leaf--r::before {
   content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 6%; z-index: 1;
@@ -339,7 +339,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .gate__leaf--r .gate__plate-text { left: -100%; }
 /* 取っ手のリング */
 .gate__ring {
-  position: absolute; top: 67%; width: 15%; aspect-ratio: 1; border-radius: 50%;
+  position: absolute; top: 44%; width: 15%; aspect-ratio: 1; border-radius: 50%;
   background: conic-gradient(from 210deg, #4A3312, #8E6A2E 18%, #F1DDA6 30%, #B48A42 42%, #5E4216 60%, #9A7436 78%, #E2C584 88%, #4A3312);
   -webkit-mask: radial-gradient(circle, transparent 0 52%, #000 54% 69%, transparent 71%);
           mask: radial-gradient(circle, transparent 0 52%, #000 54% 69%, transparent 71%);
@@ -349,7 +349,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .gate__leaf--l .gate__ring { right: 10%; }
 .gate__leaf--r .gate__ring { left: 12%; }
 /* リングを吊る座金 */
-.gate__boss { position: absolute; top: calc(67% - var(--fw) * .018); width: calc(var(--fw) * .034); aspect-ratio: 1; border-radius: 50%;
+.gate__boss { position: absolute; top: calc(44% - var(--fw) * .018); width: calc(var(--fw) * .034); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 38% 32%, #F1DDA6, #A47B38 45%, #4A3312 85%);
   box-shadow: 0 2px 3px rgba(0,0,0,.85), inset 0 0 0 1px rgba(40,24,4,.5); z-index: 1; }
 .gate__leaf--l .gate__boss { right: calc(10% + 7.5% - var(--fw) * .017); }
@@ -374,3 +374,46 @@ p, dd { text-wrap: pretty; line-break: strict; }
   .gate__leaf, .gate__leaf::after, .gate__scene { transition: opacity .4s; }
   .gate.is-open .gate__leaf, .gate.is-open .gate__scene { transform: none; }
 }
+
+/* ---------- 黒板の看板：左の扉のリングに、麻ひもで吊るしてある ---------- */
+.gate__hang {
+  /* リングの下端（＝吊り位置）を原点にする */
+  position: absolute; z-index: 3; top: calc(44% + var(--fw) * .052); right: 17.5%; width: 0; height: 0;
+  transform-origin: 0 0; rotate: -2deg;
+  animation: signSway 4.6s ease-in-out infinite alternate;
+}
+.gate__twine { position: absolute; left: calc(var(--fw) * -.17); top: 0; width: calc(var(--fw) * .34); height: calc(var(--fw) * .07); overflow: visible; filter: drop-shadow(0 1px 1px rgba(0,0,0,.8)); }
+.gate__board {
+  position: absolute; left: calc(var(--fw) * -.185); top: calc(var(--fw) * .066); width: calc(var(--fw) * .37); aspect-ratio: 1.42;
+  padding: calc(var(--fw) * .014); border-radius: 3px;
+  /* 木の枠（扉と同じ黒い木） */
+  background: linear-gradient(135deg, rgba(255,220,180,.12), transparent 40%, rgba(0,0,0,.4)), url("img/wood-black.webp") 30% 40% / 260% auto;
+  box-shadow: 0 10px 18px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.8), inset 0 0 0 1px rgba(0,0,0,.6);
+}
+.gate__board::before, .gate__board::after {
+  /* ひもを留める小さな鋲 */
+  content: ''; position: absolute; top: calc(var(--fw) * .004); width: calc(var(--fw) * .012); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d9c7a0, #6b5532 60%, #2a1f10); box-shadow: 0 1px 1px rgba(0,0,0,.7);
+}
+.gate__board::before { left: calc(var(--fw) * .012); }
+.gate__board::after { right: calc(var(--fw) * .012); }
+.gate__slate {
+  position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--fw) * .004);
+  border-radius: 1px; overflow: hidden; color: rgba(242, 239, 228, .9);
+  /* 黒板：消し跡のムラと、チョークの粉 */
+  background:
+    radial-gradient(ellipse 60% 40% at 28% 30%, rgba(255,255,255,.07), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 75% 75%, rgba(255,255,255,.05), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 120px,
+    #1C2220;
+  box-shadow: inset 0 0 calc(var(--fw) * .03) rgba(0,0,0,.8);
+}
+.gate__chalk-sm, .gate__chalk-lg { font-family: 'Cabin Sketch', 'Marker Felt', cursive; text-align: center; text-shadow: 0 0 1px rgba(255,255,255,.45), 0 0 6px rgba(255,255,255,.08); }
+.gate__chalk-sm { font-size: calc(var(--fw) * .03); font-weight: 400; letter-spacing: .08em; opacity: .75; rotate: -2deg; }
+.gate__chalk-lg { font-size: calc(var(--fw) * .052); font-weight: 700; line-height: 1.02; letter-spacing: .02em; rotate: -1.5deg; }
+.gate__doodle { width: 62%; height: auto; opacity: .7; margin-top: calc(var(--fw) * .006); }
+@keyframes signSway { from { rotate: -2.6deg; } to { rotate: 1.8deg; } }
+/* ノックすると看板が大きめに揺れる */
+.gate.is-knocked .gate__hang { animation: signKnock .9s cubic-bezier(.3, 1.6, .5, 1), signSway 4.6s ease-in-out .9s infinite alternate; }
+@keyframes signKnock { 0% { rotate: -2deg; } 25% { rotate: 6deg; } 50% { rotate: -4deg; } 75% { rotate: 2deg; } 100% { rotate: -2deg; } }
+@media (prefers-reduced-motion: reduce) { .gate__hang, .gate.is-knocked .gate__hang { animation: none; } }
