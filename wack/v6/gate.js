@@ -1,7 +1,7 @@
 /*
  * 入口の扉（v5）
- * - 扉を2回タップ（ノック）すると、観音開きの扉が奥へ開いてサイトに入る
- * - 1回目は扉が小さく揺れるだけ（案内の文字は出さない）。間が空きすぎたら数え直し
+ * - 扉を3回タップ（ノック）すると、観音開きの扉が奥へ開いてサイトに入る
+ * - 1・2回目は扉が小さく揺れるだけ（案内の文字は出さない）。間が空きすぎたら数え直し
  * - キーボードでは Enter / Space 1回で開く
  * - 扉が開くときの低いうなり（重い扉が動く音）だけをその場で合成して鳴らす（ノック・きしみは無音）
  */
@@ -10,8 +10,10 @@
   if (!gate) return;
   const hit = gate.querySelector('.gate__hit');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const WINDOW = 1600; // 2回目のノックを待つ時間（ミリ秒）
+  const WINDOW = 1600; // 次のノックを待つ時間（ミリ秒）
+  const NEED = 3; // 開くまでのタップ回数
   let lastTap = 0;
+  let taps = 0;
   let opened = false;
   let resetTimer;
 
@@ -139,12 +141,13 @@
     // キーボード（detail が 0）は1回で開く
     if (e.detail === 0) { open(); return; }
     const now = performance.now();
-    if (now - lastTap < WINDOW) { open(); return; }
+    taps = now - lastTap < WINDOW ? taps + 1 : 1;
     lastTap = now;
+    if (taps >= NEED) { open(); return; }
     gate.classList.remove('is-knocked'); void gate.offsetWidth; gate.classList.add('is-knocked');
     if (navigator.vibrate) navigator.vibrate(10);
     clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => { lastTap = 0; }, WINDOW);
+    resetTimer = setTimeout(() => { lastTap = 0; taps = 0; }, WINDOW);
   });
 
 })();
