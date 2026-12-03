@@ -3,7 +3,7 @@
  * - 扉を2回タップ（ノック）すると、観音開きの扉が奥へ開いてサイトに入る
  * - 1回目は扉が小さく揺れるだけ（案内の文字は出さない）。間が空きすぎたら数え直し
  * - キーボードでは Enter / Space 1回で開く
- * - 扉が開くときの低いうなり（重い扉が動く音と空気）だけをその場で合成して鳴らす（ノック・きしみは無音）
+ * - 扉が開くときの低いうなり（重い扉が動く音）だけをその場で合成して鳴らす（ノック・きしみは無音）
  */
 (function () {
   const gate = document.getElementById('gate');
@@ -99,7 +99,7 @@
     });
     out.connect(master(c)); src.start(t); src.stop(t + sec);
   }
-  // 重い扉が動く低いうなりと、奥からの空気
+  // 重い扉が動く低いうなり（ザーという空気の音は入れない）
   function rumble(c, t, sec) {
     const src = c.createBufferSource(); src.buffer = noiseBuffer(c, sec, true);
     const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180;
@@ -108,13 +108,6 @@
     g.gain.exponentialRampToValueAtTime(0.9, t + sec * 0.35);
     g.gain.exponentialRampToValueAtTime(0.0001, t + sec);
     src.connect(lp).connect(g).connect(master(c)); src.start(t); src.stop(t + sec);
-    const air = c.createBufferSource(); air.buffer = noiseBuffer(c, sec);
-    const hp = c.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 700; hp.Q.value = 0.6;
-    const ga = c.createGain();
-    ga.gain.setValueAtTime(0.0001, t + sec * 0.3);
-    ga.gain.exponentialRampToValueAtTime(0.09, t + sec * 0.75);
-    ga.gain.exponentialRampToValueAtTime(0.0001, t + sec);
-    air.connect(hp).connect(ga).connect(master(c)); air.start(t); air.stop(t + sec);
   }
   function playKnock() { const c = audio(); if (c) knock(c, c.currentTime + 0.01, 2.2); }
   function playOpen() {
