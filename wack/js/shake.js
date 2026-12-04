@@ -20,7 +20,7 @@
   const SENSOR_JA = '揺れを読み取れませんでした。<br>Chrome の「サイトの設定」で<br>「モーション センサー」をオンにして、<br>ページを開き直してください。';
   // iPhone で「許可しない」を選んだとき。iPhone は一度断ると、ブラウザを終了するまで聞き直してくれない
   const DENIED_JA = '揺れを使う許可がオフになっています。<br>ブラウザを一度終了して開き直し、<br>もう一度ノックして「許可」を<br>押してください。';
-  const SHAKE_THRESHOLD = 60; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
+  const SHAKE_THRESHOLD = 40; // 1回の振りとみなす揺れの強さ（重力を除いた加速度 m/s²）
 
   const card = document.getElementById('brandLockup');
   if (!card) return;
