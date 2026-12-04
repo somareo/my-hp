@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter+Tight:wght@400;500;600&family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Cabin+Sketch:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../assets/img/1.webp">
-  <link rel="stylesheet" href="style.css?v=1207v" />
+  <link rel="stylesheet" href="style.css?v=1208a" />
   <link rel="stylesheet" href="../css/shake.css?v=1129j" />
   <link rel="stylesheet" href="../css/i18n.css?v=1129g" />
 
@@ -106,6 +106,9 @@
     </div>
     <button class="gate__hit" type="button" aria-label="扉を開けて入る" data-i18n-aria="aria.gate"></button>
   </div>
+
+  <!-- 扉の向こう（v4）：黒の中を、暗い赤と琥珀の液体がとろりと流れる背景。v4 より動きを大きく速く（../../assets/shader-bg.js） -->
+  <div class="smoke" data-shader-bg data-colors="#0C0B0A,#5E1E16,#0C0B0A,#46301E,#1A100D" data-speed="0.8" data-distortion="1" data-swirl="1" data-grain-mixer="0.08" data-grain="0.04" aria-hidden="true"></div>
 
   <header class="sticky-header" id="stickyHeader" aria-label="ページナビゲーション" data-i18n-aria="aria.header">
     <a class="sticky-brand" href="#top" aria-label="トップへ" data-i18n-aria="aria.toTop">
@@ -248,6 +251,7 @@
   <script src="../js/main.js?v=1129g"></script>
   <script src="../js/shake.js?v=1129j"></script>
   <script src="v3.js?v=1205c"></script>
+  <script type="module" src="../../assets/shader-bg.js"></script>
   <script src="gate.js?v=1207p"></script>
 </body>
 </html>

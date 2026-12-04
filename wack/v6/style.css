@@ -103,7 +103,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .hero__tag { margin: 0; font: 500 12px/1.6 var(--sans); letter-spacing: .14em; color: var(--muted); }
 
 /* ABOUT：大きな文 */
-.about { padding: clamp(88px, 14vw, 180px) 0 clamp(64px, 10vw, 120px); }
+.about { position: relative; padding: clamp(88px, 14vw, 180px) 0 clamp(64px, 10vw, 120px); }
 .about__lead { max-width: 30em; margin: 0; font: 500 clamp(19px, 5.2vw, 30px)/2 var(--mincho); letter-spacing: .06em; }
 
 /* ROOMS：店内の2つの場所 */
@@ -117,7 +117,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .room__text { max-width: 32em; margin: 0; color: var(--muted); }
 
 /* DRINKS */
-.drinks { padding: clamp(80px, 12vw, 150px) 0; background: var(--bg-2); }
+.drinks { padding: clamp(80px, 12vw, 150px) 0; background: rgba(21, 19, 17, .35); }
 .drinks__head { margin-bottom: 34px; }
 .drinks__sub { margin: 16px 0 0; color: var(--muted); }
 .carousel-track {
@@ -169,7 +169,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .info__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.9) contrast(.9); }
 
 /* FOOTER */
-.footer { padding: clamp(72px, 12vw, 140px) 0 calc(28px + env(safe-area-inset-bottom, 0px)); background: var(--bg-2); }
+.footer { padding: clamp(72px, 12vw, 140px) 0 calc(28px + env(safe-area-inset-bottom, 0px)); background: rgba(21, 19, 17, .35); }
 .footer__inner { container-type: inline-size; }
 .footer__line { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font: 500 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .footer__dash { flex: 1; max-width: 120px; height: 1px; background: var(--accent); }
@@ -431,3 +431,10 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .gate.is-knocked .gate__hang { animation: signKnock .9s cubic-bezier(.3, 1.6, .5, 1), signSway 4.6s ease-in-out .9s infinite alternate; }
 @keyframes signKnock { 0% { rotate: -2deg; } 25% { rotate: 6deg; } 50% { rotate: -4deg; } 75% { rotate: 2deg; } 100% { rotate: -2deg; } }
 @media (prefers-reduced-motion: reduce) { .gate__hang, .gate.is-knocked .gate__hang { animation: none; } }
+
+/* ---------- 扉の向こう（v4）：動く液体の背景（ページ全体の後ろに固定） ---------- */
+/* WebGL が使えない・動きを減らす設定のときは、ただの黒のまま */
+.smoke { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--bg); }
+.smoke canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* 写真のヒーローの下端（黒）から、液体の背景へ境目なくつなぐ */
+.about::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(120px, 20vw, 220px); background: linear-gradient(var(--bg), rgba(12, 11, 10, 0)); pointer-events: none; z-index: -2; }
