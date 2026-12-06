@@ -235,9 +235,27 @@
       <figure class="rv__slide" role="group" aria-roledescription="スライド" aria-label="${i + 1} / ${n}">
         <span class="rv__mark" aria-hidden="true">“</span>
         <p class="rv__tag">${esc(r.tag)}</p>
-        <blockquote class="rv__quote">${esc(r.text)}</blockquote>
+        <p class="rv__stars" aria-label="5段階中5">★★★★★</p>
+        <blockquote class="rv__quote${r.text.length > 90 ? ' rv__quote--long' : ''}">${esc(r.text).replace(/\n/g, '<br>')}</blockquote>
+        <button type="button" class="rv__more" aria-expanded="false" hidden>続きを読む</button>
         <figcaption class="rv__cap">${esc(X.reviewsNote)}</figcaption>
       </figure>`);
+    // 長い口コミは数行で折りたたみ、「続きを読む」で全文を出す
+    Array.from(track.querySelectorAll('.rv__slide')).forEach((sl) => {
+      const q = sl.querySelector('.rv__quote');
+      const btn = sl.querySelector('.rv__more');
+      if (q.scrollHeight > q.clientHeight + 4) {
+        btn.hidden = false;
+        btn.addEventListener('click', () => {
+          const open = sl.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? '閉じる' : '続きを読む';
+          if (open) { userPaused = true; root.classList.add('is-paused'); pauseBtn.setAttribute('aria-pressed', 'true'); pauseBtn.setAttribute('aria-label', '自動再生を再開'); schedule(); }
+        });
+      } else {
+        q.classList.add('is-short');
+      }
+    });
     const slides = Array.from(track.children);
     let idx = 0;
     let userPaused = reduced; // 動きを減らす設定では自動再生しない
@@ -268,7 +286,9 @@
     function schedule() {
       clearTimeout(timer);
       root.classList.toggle('is-running', running());
-      if (running()) timer = setTimeout(() => go(idx + 1), DELAY);
+      const wait = Math.max(DELAY, Math.min(12000, X.reviews[idx].text.length * 70));
+      bar.style.animationDuration = wait + 'ms';
+      if (running()) timer = setTimeout(() => go(idx + 1), wait);
     }
     // スワイプ後は、いちばん近いスライドを「現在」にする
     let st;

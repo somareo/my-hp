@@ -1,20 +1,12 @@
-# 仮の写真について
+# 写真について
 
-このフォルダの写真は、提案用モックのための**仮の写真**です。実際の Salon Xavil の店内写真ではありません。
-公開前に、店舗で撮影した写真へ差し替えてください。
+このフォルダの写真は、Salon Xavil の店内写真です。
+公式Instagram（@salon_xavil）の店内紹介の投稿（2026年10月5日）から取り、サイトの色に合わせて色味と切り抜きを調整しています。
 
-すべて Unsplash の無料ライセンス（Unsplash License）の写真です。商用利用可・クレジット表記は不要ですが、出典をここに記録しています。
-取得日：2026-10-14
+| ファイル | 内容 |
+|---|---|
+| salon-facial.webp | フェイシャルの部屋（白いリクライニングチェアとラグ） |
+| salon-lounge.webp | 待合スペース（向かい合う白いソファ） |
+| salon-amenity.webp | ディフューザーと小物のサイドテーブル |
 
-| ファイル | Unsplash の写真 | 内容 |
-|---|---|---|
-| treatment-room.webp | https://unsplash.com/photos/JnsuyfJrxQw | ベージュのシーツの施術ベッドと洗面台 |
-| bright-room.webp | https://unsplash.com/photos/3CGbkwY9RfE | 自然光の入る白い空間と花 |
-| towels-stool.webp | https://unsplash.com/photos/Ow_GfqblrG8 | 木のスツールに重ねた白いタオル |
-| pink-peony.webp | https://images.unsplash.com/photo-1590393802688-ab3fd7c186f2 | 白い花瓶のピンクの芍薬とチューブ |
-| pink-flowers.webp | https://images.unsplash.com/photo-1612403795046-90e41b74fd22 | 淡い背景のピンクの花 |
-| bottle-pink.webp | https://images.unsplash.com/photo-1673482211560-01ce35700c24 | ピンク背景の白いボトル |
-| spa-room.webp | https://unsplash.com/photos/7zFA（photo-1737352777897-e22953991a32） | 格子窓と施術ベッドのあるスパルーム |
-| robe-tea.webp | https://images.unsplash.com/photo-1630595271375-5073a6c0638b | バスローブでお茶を飲む女性 |
-| towels-shelf.webp | https://unsplash.com/photos/3Sz45ULJmUE | 木の棚に置いた白いタオル |
-| marble-gold.webp | https://unsplash.com/photos/lkpek6r6yOQ | 金のラインが入った白い大理石 |
+`-600` `-800` `-900` の付いたファイルは、スマホ向けの小さいサイズです。

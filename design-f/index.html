@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Murecho:wght@300..700&family=Zen+Old+Mincho:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="../assets/common.css">
-<link rel="stylesheet" href="style.css?v=1206n">
+<link rel="stylesheet" href="style.css?v=1206q">
 </head>
 <body>
 <!-- 動く背景：ページ全体に1枚だけ敷いて、どこまでスクロールしてもゆっくり動く -->
@@ -66,6 +66,11 @@
       <div class="hero__btns" data-reveal>
         <a class="btn btn--ghost" href="#price">メニューを見る</a>
       </div>
+      <a class="rating-chip" href="#reviews" data-reveal>
+        <span class="rating-chip__stars" aria-hidden="true">★★★★★</span>
+        <span class="rating-chip__score" data-text="rating.score"></span>
+        <span class="rating-chip__label">Googleの口コミ <span data-text="rating.count"></span>件</span>
+      </a>
     </div>
   </section>
 
@@ -131,12 +136,21 @@
   <!-- REVIEWS：カルーセル -->
   <section class="section reviews" id="reviews">
     <div class="wrap">
-      <h2 class="h2" data-reveal>お客様の声</h2>
-      <p class="reviews__note" data-reveal><span data-text="reviewsNote"></span>（個人の感想です）</p>
+      <div class="reviews__head">
+        <h2 class="h2" data-reveal>お客様の声</h2>
+        <div class="score" data-reveal>
+          <p class="score__num"><span data-text="rating.score"></span><small>/ 5</small></p>
+          <div class="score__meta">
+            <p class="score__stars" aria-hidden="true">★★★★★</p>
+            <p class="score__label">Googleマップの口コミ <strong data-text="rating.count"></strong>件</p>
+          </div>
+        </div>
+      </div>
+      <p class="reviews__note" data-reveal><span data-text="reviewsNote"></span>（個人の感想です・評価と件数は<span data-text="rating.asOf"></span>）</p>
       <div class="rv" data-rv role="region" aria-roledescription="カルーセル" aria-label="お客様の声">
         <div class="rv__track" data-rv-track tabindex="0" aria-label="口コミ（左右にスワイプ、または矢印キーで切り替え）"></div>
         <div class="rv__bar">
-          <p class="rv__count" aria-live="polite"><span data-rv-now>1</span><span aria-hidden="true"> / </span><span class="sr-only">件目／全</span><span data-rv-total>5</span><span class="sr-only">件</span></p>
+          <p class="rv__count" aria-live="polite"><span data-rv-now>1</span><span aria-hidden="true"> / </span><span class="sr-only">件目／全</span><span data-rv-total>8</span><span class="sr-only">件</span></p>
           <div class="rv__progress" aria-hidden="true"><span data-rv-progress></span></div>
           <div class="rv__btns">
             <button type="button" class="line-btn" data-rv-pause aria-pressed="false" aria-label="自動再生を一時停止">
@@ -244,8 +258,8 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="../assets/data.js"></script>
-<script src="../assets/common.js"></script>
+<script src="../assets/data.js?v=1206q"></script>
+<script src="../assets/common.js?v=1206o"></script>
 <script src="main.js"></script>
 <script type="module" src="../assets/shader-bg.js"></script>
 </body>

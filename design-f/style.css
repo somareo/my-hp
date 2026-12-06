@@ -415,3 +415,30 @@ main, .footer { position: relative; z-index: 1; }
 /* アクセスと予約の間を詰める（下の余白＋上の余白で空きすぎていた）。予約の段も後ろの動く背景を透かす */
 .access { padding-bottom: clamp(48px, 8vw, 96px); }
 .reserve { padding-top: clamp(40px, 6vw, 72px); background: transparent; }
+/* 口コミ本文：長いものは7行で折りたたみ、「続きを読む」で全文 */
+.rv__stars { margin: -4px 0 10px; font-size: 13px; letter-spacing: .18em; color: #C9A063; }
+.rv__quote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; flex: none; }
+.rv__quote--long { font-size: 15px; line-height: 2; }
+.rv__slide.is-open .rv__quote { -webkit-line-clamp: unset; display: block; }
+.rv__more { align-self: flex-start; margin: -8px 0 18px; padding: 0; border: 0; background: none; color: var(--rose-ink); font: 600 13px/1.6 var(--sans); letter-spacing: .1em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.rv__cap { margin-top: auto; }
+/* 段と段の間を詰める（背景が1枚でつながったので、前の余白だと間延びして見えた） */
+:root { --section: clamp(52px, 8vw, 100px); }
+.concept { padding-top: clamp(24px, 4vw, 64px); }
+.reserve { padding-bottom: clamp(64px, 9vw, 120px); }
+/* Googleの評価：ヒーローの小さなバッジ */
+.rating-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .62); border: 1px solid rgba(201, 160, 99, .35); color: var(--ink); text-decoration: none; font-size: 12px; letter-spacing: .06em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.rating-chip__stars { color: #C9A063; letter-spacing: .12em; font-size: 12px; }
+.rating-chip__score { font: 700 15px/1 var(--mincho); }
+.rating-chip__label { color: var(--muted); }
+
+/* Googleの評価：口コミの段の見出しの横 */
+.reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: 14px; }
+.reviews__head .h2 { margin-bottom: 0; }
+.score { display: flex; align-items: center; gap: 14px; }
+.score__num { margin: 0; font: 600 clamp(44px, 12vw, 64px)/1 var(--latin); color: var(--rose-ink); letter-spacing: .02em; }
+.score__num small { margin-left: 4px; font: 500 14px/1 var(--sans); color: var(--muted); }
+.score__meta p { margin: 0; }
+.score__stars { color: #C9A063; font-size: 17px; letter-spacing: .14em; line-height: 1.4; }
+.score__label { font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+.score__label strong { color: var(--ink); font-size: 14px; }
