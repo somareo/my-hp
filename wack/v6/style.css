@@ -496,3 +496,8 @@ p, dd { text-wrap: pretty; line-break: strict; }
   .ig-cta__arrow { width: 36px; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { .ig-cta::after { display: none; } }
+
+/* 店名の下の飾り：点が 4・3・5、間に小さな菱形（ヒント） */
+.knock-orn { display: block; width: 132px; height: auto; margin: 16px 0 0 2px; color: var(--accent); fill: currentColor; opacity: .8; overflow: visible; }
+.knock-orn .o-line { fill: none; stroke: currentColor; stroke-width: .8; opacity: .6; }
+.knock-orn .o-dia { fill: none; stroke: #B49A6E; stroke-width: .8; }
