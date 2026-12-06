@@ -104,8 +104,8 @@ window.XAVIL = {
   ],
 
 
-  // Googleマップの評価（数字は時々見直す）
-  rating: { score: '5.0', count: '412', asOf: '2026年12月時点' },
+  // Googleマップの評価。件数は増えても間違いにならないよう「〜件以上」で書く（評価が変わったときだけ直す）
+  rating: { score: '5.0', count: '400件以上' },
   reviewsNote: 'Googleマップの口コミより',
   // Googleマップの口コミ本文（2026年12月時点。絵文字だけ外して、文はそのまま）
   reviews: [
