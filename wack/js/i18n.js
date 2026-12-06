@@ -28,7 +28,7 @@
     'intro.headline': 'A cocktail bar in Akita‑machi, open until 4 a.m.',
     'intro.lead': 'In 1860, a group of samurai crossed the Pacific as Japan’s first envoys to America. Back then, America was in the golden age of the cocktail. We started from a simple question: what if they had stopped by a bar over there? So we mix Japanese and Western ingredients. Come for a quiet drink on your own, or stay late and talk.',
     /* バーの別案（v2）だけの見出し */
-    'v2.intro.headline': 'In Akita‑machi, the night runs until 4 a.m.',
+    'v2.intro.headline': 'In Akita‑machi, the night runs until morning',
     'v2.story1.h': 'A Prohibition‑era night, in Tokushima',
     'v2.story2.h': 'The counter for one, upstairs for long talks',
     'v2.story3.h': 'A warm plate beside your glass',
@@ -61,7 +61,7 @@
     'classics.tonic.desc': 'Gin, tonic water, lime',
     'drinks.sub': 'Our own cocktails, plus seasonal fruit cocktails',
     'drinks.ig.sub': 'From fresh-fruit cocktails to the classics',
-    'drinks.ig': 'More cocktails on Instagram',
+    'drinks.ig': 'More of our cocktails on Instagram',
     'drinks.ig.aria': 'See more cocktails on Instagram',
     'card1.alt': 'House cocktail',
     'card2.alt': 'Seasonal fruit cocktail',
