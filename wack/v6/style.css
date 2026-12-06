@@ -197,7 +197,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
   .rooms__grid { grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
   .room:nth-child(2) { margin-top: 140px; }
   .carousel-track { grid-auto-columns: calc((100% - 42px) / 4); margin-right: 0; padding-right: 0; }
-  .carousel__bar { display: none; }
+  /* カードが4枚より多いので、PCでも前後ボタンと点を出す */
   .kitchen__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto; column-gap: clamp(40px, 6vw, 96px); row-gap: 0; align-items: center; }
   .kitchen__text { grid-row: 1 / 3; }
   .kitchen__main { grid-column: 2; }
@@ -438,3 +438,11 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .smoke canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* 写真のヒーローの下端（黒）から、液体の背景へ境目なくつなぐ */
 .about::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(120px, 20vw, 220px); background: linear-gradient(var(--bg), rgba(12, 11, 10, 0)); pointer-events: none; z-index: -2; }
+
+/* ---------- 4・3・4 のヒント（気づく人だけ気づく） ---------- */
+.knock-dots { display: block; height: auto; fill: currentColor; }
+.knock-dots--hero { width: 74px; margin: 14px 0 0 4px; color: var(--accent); opacity: .55; }
+.knock-dots--foot { flex: none; width: 72px; color: var(--accent); }
+.gate__tally { width: 46%; opacity: .62; }
+.footer__copy { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.footer__knock { font: italic 400 12px/1 var(--roman); letter-spacing: .06em; text-transform: none; opacity: .55; }
