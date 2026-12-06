@@ -406,3 +406,9 @@ html { scrollbar-color: var(--rose) var(--paper); }
 .hero > .shader-bg { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); }
 .reserve { background: var(--cream); } /* 前のアクセス（下端がクリーム）と後ろのフッター（クリーム）に合わせる */
 .reserve > .shader-bg { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
+
+/* ページ全体の動く背景（1枚だけ。各段の背景は透かして、この上に重ねる） */
+.shader-bg--page { position: fixed; inset: 0; z-index: 0; }
+main, .footer { position: relative; z-index: 1; }
+.owner, .flow, .access { background: transparent; }
+.footer { background: rgba(247, 239, 229, .72); }
