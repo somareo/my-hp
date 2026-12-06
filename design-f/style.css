@@ -412,3 +412,6 @@ html { scrollbar-color: var(--rose) var(--paper); }
 main, .footer { position: relative; z-index: 1; }
 .owner, .flow, .access { background: transparent; }
 .footer { background: rgba(247, 239, 229, .72); }
+/* アクセスと予約の間を詰める（下の余白＋上の余白で空きすぎていた）。予約の段も後ろの動く背景を透かす */
+.access { padding-bottom: clamp(48px, 8vw, 96px); }
+.reserve { padding-top: clamp(40px, 6vw, 72px); background: transparent; }
