@@ -1,7 +1,7 @@
 /*
  * 隠れ機能：SHAKE IT
  * トップの看板カード（WACK DA. VINCI）を4回ノック → 中から3回ノックが返ってくる
- * → もう一度4回ノック → スマホをシェイカーのように振る → 割引クーポンが出る
+ * → 今度は5回ノック → スマホをシェイカーのように振る → 割引クーポンが出る
  *
  * 金額・文言はここだけで変えられます（条件はお店と相談して決めてください）
  */
@@ -12,7 +12,8 @@
     note: 'スタッフにこの画面を見せてください',
     memo: '※金額・利用条件（1回限り・ご注文時 など）はお店と相談して決める'
   };
-  const KNOCKS = 4; // 1回の合図のノック数（4回 → 返事3回 → 4回）
+  const KNOCKS = 4; // 最初の合図のノック数（4回 → 返事3回 → 5回）
+  const KNOCKS_2 = 5; // 返事のあとの合図のノック数
   const KNOCK_GAP = 900; // ノックとノックの間がこれより空くと、数え直し（ミリ秒）
   const REPLY_WAIT = 6000; // 返事のあと、2回目の4回を待つ時間（ミリ秒）
   const SHAKES_NEEDED = 10; // 何回振れば完成か
@@ -277,7 +278,7 @@
   root.addEventListener('click', (e) => e.target === root && close());
   document.addEventListener('keydown', (e) => !root.hidden && e.key === 'Escape' && close());
 
-  /* ---------- ノック：4回叩く → 3回返ってくる → もう4回叩く ---------- */
+  /* ---------- ノック：4回叩く → 3回返ってくる → 5回叩く ---------- */
   // コンコンという音（音声ファイルは使わず、その場で作る。iPhone のマナーモード中は鳴らない）
   let ac = null;
   function knockSound(vol) {
@@ -343,7 +344,7 @@
     dbgState.taps = (phase === 2 ? KNOCKS : 0) + taps; dbg();
     knockSound(0.35);
     bump('is-knocked');
-    if (taps < KNOCKS) return;
+    if (taps < (phase === 2 ? KNOCKS_2 : KNOCKS)) return;
     if (phase === 0) { taps = 0; reply(); return; }
     reset();
     open(); // タップの中で呼ぶ（iPhone の許可はタップの中でしか聞けない）

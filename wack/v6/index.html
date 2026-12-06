@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter+Tight:wght@400;500;600&family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Cabin+Sketch:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="../assets/img/1.webp">
-  <link rel="stylesheet" href="style.css?v=1206x" />
+  <link rel="stylesheet" href="style.css?v=1206z" />
   <link rel="stylesheet" href="../css/shake.css?v=1129j" />
   <link rel="stylesheet" href="../css/i18n.css?v=1129g" />
 
@@ -60,7 +60,7 @@
         <feComposite in="pat" in2="SourceAlpha" operator="in" result="pIn"/>
         <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="pIn"/><feMergeNode in="gIn"/><feMergeNode in="sIn"/></feMerge>
       </filter>
-      <symbol id="gateHinge" viewBox="0 0 100 24">
+      <symbol id="gateHinge4" viewBox="0 0 100 24">
         <g filter="url(#gateMetal)"><g fill="none" stroke-linecap="round">
           <path d="M2 12 H60" stroke="url(#gateBar)" stroke-width="3.2"/>
           <g stroke="url(#gateGold)" stroke-width="1.6">
@@ -69,8 +69,34 @@
           </g>
           <path d="M84 12 H95" stroke="url(#gateBar)" stroke-width="1.6"/>
         </g>
-        <g fill="#140D06"><circle cx="10" cy="12" r=".9"/><circle cx="26" cy="12" r=".9"/><circle cx="42" cy="12" r=".9"/></g>
-        <g fill="#B79A68" opacity=".55"><circle cx="9.7" cy="11.6" r=".35"/><circle cx="25.7" cy="11.6" r=".35"/><circle cx="41.7" cy="11.6" r=".35"/></g>
+        <g fill="#140D06"><circle cx="6.0" cy="12" r="1.15"/><circle cx="21.3" cy="12" r="1.15"/><circle cx="36.7" cy="12" r="1.15"/><circle cx="52.0" cy="12" r="1.15"/></g>
+        <g fill="#B79A68" opacity=".6"><circle cx="5.7" cy="11.55" r=".42"/><circle cx="21.0" cy="11.55" r=".42"/><circle cx="36.3" cy="11.55" r=".42"/><circle cx="51.6" cy="11.55" r=".42"/></g>
+        <circle cx="96" cy="12" r="1.7" fill="url(#gateGold)"/></g>
+      </symbol>
+      <symbol id="gateHinge3" viewBox="0 0 100 24">
+        <g filter="url(#gateMetal)"><g fill="none" stroke-linecap="round">
+          <path d="M2 12 H60" stroke="url(#gateBar)" stroke-width="3.2"/>
+          <g stroke="url(#gateGold)" stroke-width="1.6">
+          <path d="M58 12 C68 12 70 4.5 78.5 4.5 C86.5 4.5 87.5 12 82.5 12.8 C78.5 13.4 77.5 8.5 80.8 8.5"/>
+          <path d="M58 12 C68 12 70 19.5 78.5 19.5 C86.5 19.5 87.5 12 82.5 11.2 C78.5 10.6 77.5 15.5 80.8 15.5"/>
+          </g>
+          <path d="M84 12 H95" stroke="url(#gateBar)" stroke-width="1.6"/>
+        </g>
+        <g fill="#140D06"><circle cx="6.0" cy="12" r="1.15"/><circle cx="29.0" cy="12" r="1.15"/><circle cx="52.0" cy="12" r="1.15"/></g>
+        <g fill="#B79A68" opacity=".6"><circle cx="5.7" cy="11.55" r=".42"/><circle cx="28.6" cy="11.55" r=".42"/><circle cx="51.6" cy="11.55" r=".42"/></g>
+        <circle cx="96" cy="12" r="1.7" fill="url(#gateGold)"/></g>
+      </symbol>
+      <symbol id="gateHinge5" viewBox="0 0 100 24">
+        <g filter="url(#gateMetal)"><g fill="none" stroke-linecap="round">
+          <path d="M2 12 H60" stroke="url(#gateBar)" stroke-width="3.2"/>
+          <g stroke="url(#gateGold)" stroke-width="1.6">
+          <path d="M58 12 C68 12 70 4.5 78.5 4.5 C86.5 4.5 87.5 12 82.5 12.8 C78.5 13.4 77.5 8.5 80.8 8.5"/>
+          <path d="M58 12 C68 12 70 19.5 78.5 19.5 C86.5 19.5 87.5 12 82.5 11.2 C78.5 10.6 77.5 15.5 80.8 15.5"/>
+          </g>
+          <path d="M84 12 H95" stroke="url(#gateBar)" stroke-width="1.6"/>
+        </g>
+        <g fill="#140D06"><circle cx="6.0" cy="12" r="1.15"/><circle cx="17.5" cy="12" r="1.15"/><circle cx="29.0" cy="12" r="1.15"/><circle cx="40.5" cy="12" r="1.15"/><circle cx="52.0" cy="12" r="1.15"/></g>
+        <g fill="#B79A68" opacity=".6"><circle cx="5.7" cy="11.55" r=".42"/><circle cx="17.1" cy="11.55" r=".42"/><circle cx="28.6" cy="11.55" r=".42"/><circle cx="40.1" cy="11.55" r=".42"/><circle cx="51.6" cy="11.55" r=".42"/></g>
         <circle cx="96" cy="12" r="1.7" fill="url(#gateGold)"/></g>
       </symbol>
     </defs>
@@ -84,21 +110,21 @@
         <div class="gate__opening">
           <div class="gate__glow" aria-hidden="true"></div>
         <div class="gate__leaf gate__leaf--l">
-          <svg class="gate__hinge gate__hinge--top" viewBox="0 0 100 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#gateHinge"/></svg>
-          <svg class="gate__hinge gate__hinge--bottom" viewBox="0 0 100 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#gateHinge"/></svg>
+          <svg class="gate__hinge gate__hinge--top" viewBox="0 0 100 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#gateHinge4"/></svg>
+          <svg class="gate__hinge gate__hinge--bottom" viewBox="0 0 100 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#gateHinge5"/></svg>
           <div class="gate__hang" aria-hidden="true">
             <svg class="gate__twine" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M6 30 L50 1 L94 30" fill="none" stroke="#B49A6E" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
             <div class="gate__board"><div class="gate__slate">
               <span class="gate__chalk-sm">welcome to</span>
               <span class="gate__chalk-lg">Wack<br>da. Vinci</span>
-              <svg class="gate__doodle gate__tally" viewBox="0 0 82 14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 3.0 L5.4 12"/><path d="M11 3.8 L10.4 12"/><path d="M16 3.0 L15.4 12"/><path d="M21 3.8 L20.4 12"/><path d="M33 3.0 L32.4 12"/><path d="M38 3.8 L37.4 12"/><path d="M43 3.0 L42.4 12"/><path d="M55 3.0 L54.4 12"/><path d="M60 3.8 L59.4 12"/><path d="M65 3.0 L64.4 12"/><path d="M70 3.8 L69.4 12"/></g></svg>
+              <svg class="gate__doodle gate__tally" viewBox="0 0 87 14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 3.0 L5.4 12"/><path d="M11 3.8 L10.4 12"/><path d="M16 3.0 L15.4 12"/><path d="M21 3.8 L20.4 12"/><path d="M33 3.0 L32.4 12"/><path d="M38 3.8 L37.4 12"/><path d="M43 3.0 L42.4 12"/><path d="M55 3.0 L54.4 12"/><path d="M60 3.8 L59.4 12"/><path d="M65 3.0 L64.4 12"/><path d="M70 3.8 L69.4 12"/><path d="M75 3.0 L74.4 12"/></g></svg>
             </div></div>
           </div>
           <i class="gate__boss" aria-hidden="true"></i><span class="gate__ring" aria-hidden="true"></span>
         </div>
         <div class="gate__leaf gate__leaf--r">
-          <svg class="gate__hinge gate__hinge--top" viewBox="0 0 100 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#gateHinge"/></svg>
-          <svg class="gate__hinge gate__hinge--bottom" viewBox="0 0 100 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#gateHinge"/></svg>
+          <svg class="gate__hinge gate__hinge--top" viewBox="0 0 100 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#gateHinge3"/></svg>
+          <svg class="gate__hinge gate__hinge--bottom" viewBox="0 0 100 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#gateHinge5"/></svg>
           <i class="gate__boss" aria-hidden="true"></i><span class="gate__ring" aria-hidden="true"></span>
         </div>
         </div>
@@ -133,7 +159,6 @@
       <div class="hero__inner wrap">
         <div class="brand-lockup title" id="brandLockup">
           <h1 class="brand-name title__name">Wack <em>da.</em> Vinci</h1>
-          <svg class="knock-dots knock-dots--hero" viewBox="0 0 75.2 3.2" aria-hidden="true" focusable="false"><circle cx="1.6" cy="1.6" r="1.6"/><circle cx="7.6" cy="1.6" r="1.6"/><circle cx="13.6" cy="1.6" r="1.6"/><circle cx="19.6" cy="1.6" r="1.6"/><circle cx="31.6" cy="1.6" r="1.6"/><circle cx="37.6" cy="1.6" r="1.6"/><circle cx="43.6" cy="1.6" r="1.6"/><circle cx="55.6" cy="1.6" r="1.6"/><circle cx="61.6" cy="1.6" r="1.6"/><circle cx="67.6" cy="1.6" r="1.6"/><circle cx="73.6" cy="1.6" r="1.6"/></svg>
         </div>
         <div class="hero__foot">
           <p class="hero__copy" data-i18n="v2.intro.headline"><span class="ph">秋田町の夜は、</span><span class="ph">朝4時まで続く</span></p>
@@ -244,7 +269,7 @@
     <!-- FOOTER -->
     <footer class="footer" aria-label="フッター" data-i18n-aria="aria.footer">
       <div class="wrap footer__inner">
-        <p class="footer__line" aria-hidden="true"><span>Akita‑machi, Tokushima</span><svg class="knock-dots knock-dots--foot" viewBox="0 0 75.2 3.2" aria-hidden="true" focusable="false"><circle cx="1.6" cy="1.6" r="1.6"/><circle cx="7.6" cy="1.6" r="1.6"/><circle cx="13.6" cy="1.6" r="1.6"/><circle cx="19.6" cy="1.6" r="1.6"/><circle cx="31.6" cy="1.6" r="1.6"/><circle cx="37.6" cy="1.6" r="1.6"/><circle cx="43.6" cy="1.6" r="1.6"/><circle cx="55.6" cy="1.6" r="1.6"/><circle cx="61.6" cy="1.6" r="1.6"/><circle cx="67.6" cy="1.6" r="1.6"/><circle cx="73.6" cy="1.6" r="1.6"/></svg><span>20:00 – 4:00</span></p>
+        <p class="footer__line" aria-hidden="true"><span>Akita‑machi, Tokushima</span><svg class="knock-rule" viewBox="0 0 132 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" width="40" height="1"/><rect x="46" width="30" height="1"/><rect x="82" width="50" height="1"/></svg><span>20:00 – 4:00</span></p>
         <p class="footer__name" aria-hidden="true">Wack <em>da.</em> Vinci</p>
         <p class="footer__copy"><span>© WACK DA. VINCI</span><span class="footer__knock">Knock, and we'll answer.</span></p>
       </div>
@@ -254,7 +279,7 @@
   <script src="../js/i18n.js?v=1206y"></script>
   <script src="../js/nobr.js?v=1129g"></script>
   <script src="../js/main.js?v=1129g"></script>
-  <script src="../js/shake.js?v=1206x"></script>
+  <script src="../js/shake.js?v=1206z"></script>
   <script src="v3.js?v=1205c"></script>
   <script type="module" src="../assets/shader-bg.js"></script>
   <script src="gate.js?v=1207p"></script>

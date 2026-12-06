@@ -440,9 +440,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .about::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(120px, 20vw, 220px); background: linear-gradient(var(--bg), rgba(12, 11, 10, 0)); pointer-events: none; z-index: -2; }
 
 /* ---------- 4・3・4 のヒント（気づく人だけ気づく） ---------- */
-.knock-dots { display: block; height: auto; fill: currentColor; }
-.knock-dots--hero { width: 74px; margin: 14px 0 0 4px; color: var(--accent); opacity: .55; }
-.knock-dots--foot { flex: none; width: 72px; color: var(--accent); }
+.knock-rule { flex: 1; max-width: 120px; height: 1px; fill: var(--accent); }
 .gate__tally { width: 46%; opacity: .62; }
 .footer__copy { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .footer__knock { font: italic 400 12px/1 var(--roman); letter-spacing: .06em; text-transform: none; opacity: .55; }
