@@ -5,8 +5,8 @@
 window.XAVIL = {
   // モック用の表示切り替え（正式公開時は両方 false にする）
   mock: {
-    showProposalNav: true, // 「3案比較へ戻る」ボタン
-    showDraftNotes: true   // 「オーナー確認待ち」などの制作メモ
+    showProposalNav: false, // 「3案比較へ戻る」ボタン
+    showDraftNotes: false  // 「オーナー確認待ち」などの制作メモ
   },
 
   name: 'Salon Xavil',
