@@ -532,3 +532,7 @@ p, dd { text-wrap: pretty; line-break: strict; }
 /* カクテル・フッターの背景の色の切れ目をなくす（上下をぼかしてつなぐ） */
 .drinks { background: linear-gradient(180deg, rgba(21, 19, 17, 0), rgba(21, 19, 17, .35) 18%, rgba(21, 19, 17, .35) 82%, rgba(21, 19, 17, 0)); }
 .footer { background: linear-gradient(180deg, rgba(21, 19, 17, 0), rgba(21, 19, 17, .35) 40%); }
+/* Instagram のアイコンは店名の右に */
+.footer__brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 30px; }
+.footer__brand .footer__name { margin: 0; }
+.footer__brand .footer__sns { flex: none; margin: 0; }
