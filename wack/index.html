@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter+Tight:wght@400;500;600&family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Cabin+Sketch:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/1.webp">
-  <link rel="stylesheet" href="v6/style.css?v=1208d" />
+  <link rel="stylesheet" href="v6/style.css?v=1208g" />
   <link rel="stylesheet" href="css/shake.css?v=1129j" />
   <link rel="stylesheet" href="css/i18n.css?v=1129g" />
 
@@ -237,11 +237,12 @@
         <div class="kitchen__text">
           <p class="label reveal">Kitchen</p>
           <h2 class="section-title kitchen__heading reveal">Food <em>&amp; Sweets</em></h2>
-          <p class="kitchen__body reveal" data-i18n="v2.story3.p">カクテルは、生のフルーツを使ったもの、見た目で楽しめるもの、ノンアルコールのモクテルまであります。料理はパスタやピザ、デザートも。遅めの夕食にも、飲んだあとの〆にもどうぞ。</p>
-          <p class="kitchen__note reveal" data-i18n="kitchen.note">たこ焼きのデリバリーもできます</p>
+          <p class="kitchen__body reveal" data-i18n="v2.story3.p">カクテルは、生のフルーツを使ったもの、見た目で楽しめるもの、ノンアルコールのモクテルまであります。料理はパスタやピザ、デザートも。遅めの夕食にも、飲んだあとの〆にもどうぞ。※たこ焼きの出前もできます</p>
         </div>
-        <figure class="kitchen__main reveal"><img src="assets/img/drink/pasta.webp" alt="パスタ" width="751" height="495" loading="lazy"></figure>
-        <figure class="kitchen__sub reveal"><img src="assets/img/drink/choco.webp" alt="デザート" width="753" height="516" loading="lazy"></figure>
+        <div class="kitchen__photos">
+          <figure class="kitchen__ph reveal"><img src="assets/img/drink/pasta.webp" alt="パスタ" width="751" height="495" loading="lazy"><figcaption><span>Pasta</span><span class="card__no">01</span></figcaption></figure>
+          <figure class="kitchen__ph reveal"><img src="assets/img/drink/choco.webp" alt="デザート" width="753" height="516" loading="lazy"><figcaption><span>Dessert</span><span class="card__no">02</span></figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -258,9 +259,6 @@
             <div><dt>Phone</dt><dd><a class="tel" href="tel:088-679-6308">088-679-6308</a></dd></div>
           </dl>
           <p class="info__note reveal" data-i18n="info.note">日付が変わってからでも入れます</p>
-          <div class="info__actions reveal">
-            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=徳島県徳島市両国橋11-2" target="_blank" rel="noopener">Get Directions<span class="btn__arrow" aria-hidden="true">↗</span></a>
-          </div>
         </div>
         <div class="info__map reveal">
           <iframe title="WACK DA. VINCI の地図" data-i18n-title="info.map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -272,9 +270,6 @@
     <!-- FOOTER -->
     <footer class="footer" aria-label="フッター" data-i18n-aria="aria.footer">
       <div class="wrap footer__inner">
-        <p class="footer__line" aria-hidden="true"><span>Akita‑machi, Tokushima</span><svg class="knock-rule" viewBox="0 0 132 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" width="40" height="1"/><rect x="46" width="30" height="1"/><rect x="82" width="50" height="1"/></svg><span>20:00 – 4:00</span></p>
-        <p class="footer__name" aria-hidden="true">Wack <em>da.</em> Vinci</p>
-        <p class="footer__copy"><span>© WACK DA. VINCI</span><span class="footer__knock">Knock, and we'll answer.</span></p>
         <div class="footer__sns">
           <a class="icon-link" href="https://www.instagram.com/wack_da.vinci/" target="_blank" rel="noopener" aria-label="Instagram へ" data-i18n-aria="info.ig">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -284,11 +279,14 @@
             </svg>
           </a>
         </div>
+        <p class="footer__line" aria-hidden="true"><span>Akita‑machi, Tokushima</span><svg class="knock-rule" viewBox="0 0 132 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" width="40" height="1"/><rect x="46" width="30" height="1"/><rect x="82" width="50" height="1"/></svg><span>20:00 – 4:00</span></p>
+        <p class="footer__name" aria-hidden="true">Wack <em>da.</em> Vinci</p>
+        <p class="footer__copy"><span>© WACK DA. VINCI</span><span class="footer__knock">Knock, and we'll answer.</span></p>
       </div>
     </footer>
   </main>
 
-  <script src="js/i18n.js?v=1208d"></script>
+  <script src="js/i18n.js?v=1208e"></script>
   <script src="js/nobr.js?v=1129g"></script>
   <script src="js/main.js?v=1129g"></script>
   <script src="js/shake.js?v=1206z"></script>

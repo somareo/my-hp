@@ -32,8 +32,7 @@
     'v2.story1.h': 'A Prohibition‑era night, in Tokushima',
     'v2.story2.h': 'The counter for one, upstairs for long talks',
     'v2.story3.h': 'A warm plate beside your glass',
-    'v2.story3.p': 'Cocktails made with fresh fruit, a few fun-to-watch ones, and alcohol-free mocktails. For food, there’s pasta, pizza and desserts. Stop by for a late dinner, or something to end the night.',
-    'kitchen.note': 'Takoyaki delivery is available too',
+    'v2.story3.p': 'Cocktails made with fresh fruit, a few fun-to-watch ones, and alcohol-free mocktails. For food, there’s pasta, pizza and desserts. Stop by for a late dinner, or something to end the night. *We can also order takoyaki in for you.',
     /* バーの別案（v3）だけの文 */
     'v3.room1.h': 'Another night, behind the door',
     /* バーの別案（v5）：入口の扉 */
