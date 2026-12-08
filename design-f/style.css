@@ -475,3 +475,35 @@ main, .footer { position: relative; z-index: 1; }
   .header__nav .header__cta .header__line-icon svg { width: 17px; height: 17px; }
 }
 .header__nav .header__cta:hover { background: var(--white); border-color: rgba(150, 89, 74, .5); translate: 0 -1px; }
+
+/* LINEの緑のボタンに、白い吹き出しのLINEマーク */
+.header__line, .header__nav .header__cta {
+  border-color: transparent; background: var(--line-green); color: #fff;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 0 10px 22px -12px rgba(6, 199, 85, .6);
+}
+.header__line-icon { background: none; box-shadow: none; color: #fff; }
+.header__line-icon svg { width: 26px; height: 26px; translate: 0 1px; }
+.header__line { padding-left: 8px; gap: 4px; }
+.header__nav .header__cta { padding-left: 12px; gap: 6px; }
+.header__nav .header__cta .header__line-icon svg { width: 28px; height: 28px; }
+.header__line:hover, .header__nav .header__cta:hover { background: #05B34C; border-color: transparent; box-shadow: 0 14px 26px -12px rgba(6, 199, 85, .7); }
+
+/* なじませる：白いガラスのボタンに、緑の丸のLINEマーク（上の緑ボタンを上書き） */
+.header__line, .header__nav .header__cta {
+  border-color: rgba(150, 89, 74, .28); background: rgba(255, 255, 255, .72); color: var(--ink);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -16px rgba(150, 89, 74, .55);
+}
+.header__line:hover, .header__nav .header__cta:hover { background: var(--white); border-color: rgba(150, 89, 74, .5); box-shadow: 0 14px 28px -16px rgba(150, 89, 74, .6); }
+.header__line-icon { width: 30px; height: 30px; border-radius: 50%; background: var(--line-green); }
+.header__line-icon svg { width: 22px; height: 22px; translate: 0 .5px; }
+.header__line { padding-left: 6px; gap: 8px; }
+.header__nav .header__cta { padding-left: 8px; gap: 10px; }
+.header__nav .header__cta .header__line-icon { width: 34px; height: 34px; }
+.header__nav .header__cta .header__line-icon svg { width: 25px; height: 25px; }
+@media (min-width: 1024px) {
+  .header__nav .header__cta { padding-left: 6px; }
+  .header__nav .header__cta .header__line-icon { width: 30px; height: 30px; }
+  .header__nav .header__cta .header__line-icon svg { width: 22px; height: 22px; }
+}
