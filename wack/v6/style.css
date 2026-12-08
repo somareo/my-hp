@@ -526,3 +526,9 @@ p, dd { text-wrap: pretty; line-break: strict; }
 /* 地図とフッターのあいだの余白を詰める */
 .info { padding-bottom: clamp(40px, 6vw, 72px); }
 .footer { padding-top: 0; }
+/* 料理とお知らせのあいだ：線をなくして余白を詰める */
+.kitchen { padding-bottom: clamp(24px, 4vw, 48px); }
+.info { border-top: 0; padding-top: clamp(32px, 5vw, 64px); }
+/* カクテル・フッターの背景の色の切れ目をなくす（上下をぼかしてつなぐ） */
+.drinks { background: linear-gradient(180deg, rgba(21, 19, 17, 0), rgba(21, 19, 17, .35) 18%, rgba(21, 19, 17, .35) 82%, rgba(21, 19, 17, 0)); }
+.footer { background: linear-gradient(180deg, rgba(21, 19, 17, 0), rgba(21, 19, 17, .35) 40%); }
