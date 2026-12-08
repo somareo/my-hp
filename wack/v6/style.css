@@ -501,3 +501,16 @@ p, dd { text-wrap: pretty; line-break: strict; }
 .knock-orn { display: block; width: 150px; height: auto; margin: 16px 0 0 2px; color: var(--accent); overflow: visible; }
 .knock-orn .o-seg { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; }
 .knock-orn .o-dia { fill: none; stroke: #B49A6E; stroke-width: .8; }
+
+/* ---------- 料理の見出し（Signature Cocktails と同じ英字の見出しに） ---------- */
+.kitchen__heading { margin-bottom: 22px; font-size: clamp(34px, 9.4vw, 58px); white-space: nowrap; }
+
+/* ---------- Instagram はフッターのいちばん下に ---------- */
+.footer__sns { display: flex; justify-content: center; margin-top: 32px; }
+.footer__sns .icon-link { width: 48px; height: 48px; border-color: var(--line); color: var(--muted); }
+.footer__sns .icon-link:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+.footer__sns .icon-link svg { width: 20px; height: 20px; }
+
+/* たこ焼きデリバリーのひとこと */
+.kitchen__note { margin: 22px 0 0; font-size: 15px; color: var(--text); }
+.kitchen__note::before { content: ''; display: inline-block; width: 24px; height: 1px; margin-right: 12px; vertical-align: middle; background: var(--accent); }
