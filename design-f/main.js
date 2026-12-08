@@ -123,7 +123,7 @@
     pts: [], prev: [], ptr: null, hover: null,
     grow: 1, alpha: 1, tension: 0, smooth: 0, keyboard: false, dir: { x: 0, y: 1 }
   };
-  const restLen = () => (mqMobile.matches ? 46 : 64);
+  const restLen = () => (mqMobile.matches ? 23 : 32);
   const pullMax = () => (mqMobile.matches ? 110 : 150);
   let box = sign.getBoundingClientRect();
 
