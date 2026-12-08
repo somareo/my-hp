@@ -42,7 +42,7 @@
     'story1.alt': 'Inside the bar',
     'story1.h': 'Modeled on the speakeasies of Prohibition',
     'story1.p': 'From 1920 to 1933, alcohol was banned in America, and bars ran in secret with no sign out front. People called them speakeasies. We borrowed that feel and opened in December 2022. Drop in after work, or as your second or third stop.',
-    'story2.alt': 'Sofa seats on the second floor',
+    'story2.alt': 'The blue-lit counter on the first floor',
     'story2.h': 'Counter downstairs, sofas upstairs',
     'story2.p': 'The entrance is finished in softly reflective black walls and steel plate. The counter downstairs is easy to sit at on your own. Upstairs there are leather sofas, for when you want to sit and talk for a while.',
     'story3.alt': 'Cocktails and food',
