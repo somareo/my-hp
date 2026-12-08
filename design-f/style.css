@@ -507,3 +507,42 @@ main, .footer { position: relative; z-index: 1; }
   .header__nav .header__cta .header__line-icon { width: 30px; height: 30px; }
   .header__nav .header__cta .header__line-icon svg { width: 22px; height: 22px; }
 }
+
+/* ---------- シークレットカード：高級感（金の縁取り・光の反射・金の封蝋） ---------- */
+.secret { background: radial-gradient(60% 50% at 50% 50%, rgba(46, 38, 33, .28), rgba(30, 24, 20, .55)); backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1); }
+.secret__card {
+  background:
+    radial-gradient(90% 60% at 20% 0%, rgba(243, 220, 209, .9), transparent 70%),
+    radial-gradient(70% 50% at 100% 100%, rgba(233, 211, 166, .35), transparent 70%),
+    var(--paper);
+  box-shadow: 0 0 0 1px rgba(201, 163, 106, .55), 0 50px 100px -40px rgba(30, 24, 20, .7), 0 0 60px -10px rgba(233, 211, 166, .35);
+}
+.secret__card::before { /* 内側の、細い金の二重線 */
+  content: ''; position: absolute; inset: 9px; border: 1px solid rgba(201, 163, 106, .45); border-radius: calc(var(--radius) - 9px); pointer-events: none;
+}
+.secret__card::after { /* 表示されたあと、一度だけ光が斜めに走る */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 248, 236, .75) 48%, rgba(246, 231, 200, .5) 52%, transparent 65%) 160% 0 / 250% 100% no-repeat;
+  mix-blend-mode: soft-light; opacity: 0;
+}
+.secret__card.is-shown::after { animation: xv-sheen 1.6s var(--ease-out) forwards; }
+@keyframes xv-sheen { 0% { opacity: 1; background-position: 160% 0; } 100% { opacity: 1; background-position: -60% 0; } }
+
+.secret__seal {
+  width: 66px; height: 66px; overflow: hidden;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 250, 238, .95), transparent 38%),
+    conic-gradient(from 210deg, #C9A36A, #F6E7C8, #B48A52, #EBD4A8, #C9A36A);
+  color: #FFFDF8; text-shadow: 0 1px 2px rgba(120, 84, 40, .55);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px rgba(201, 163, 106, .6), 0 12px 24px -10px rgba(120, 84, 40, .7);
+}
+.secret__seal::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%) 200% 0 / 300% 100% no-repeat; }
+.secret__card.is-shown .secret__seal::after { animation: xv-seal 1.4s .2s var(--ease-out) forwards; }
+@keyframes xv-seal { to { background-position: -100% 0; } }
+.secret__en { color: #9C7444; letter-spacing: .28em; }
+.secret__close { border-top-color: rgba(201, 163, 106, .5); border-bottom-color: rgba(201, 163, 106, .5); }
+.secret__btn { box-shadow: inset 0 0 0 1px rgba(233, 211, 166, .35); transition: background-color .3s, box-shadow .3s; }
+.secret__btn:hover { box-shadow: inset 0 0 0 1px rgba(233, 211, 166, .7); }
+@media (prefers-reduced-motion: reduce) {
+  .secret__card.is-shown::after, .secret__card.is-shown .secret__seal::after { animation: none; }
+}

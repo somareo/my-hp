@@ -289,6 +289,21 @@
   const card = $('.secret__card');
   const closeBtn = $('.secret__btn');
 
+  // 金色の光の素材（一度だけ用意）
+  const hairSvg = hairPath.ownerSVGElement;
+  (function addDefs() {
+    const defs = document.createElementNS(NS, 'defs');
+    defs.innerHTML =
+      '<radialGradient id="xvGlow"><stop offset="0" stop-color="#FFF8EC" stop-opacity="1"/>' +
+      '<stop offset=".35" stop-color="#F3DDB4" stop-opacity=".75"/><stop offset="1" stop-color="#E2C193" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="xvGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7C8"/>' +
+      '<stop offset=".5" stop-color="#C9A36A"/><stop offset="1" stop-color="#F1DDB5"/></linearGradient>';
+    hairSvg.prepend(defs);
+  })();
+  const GOLD = ['#F6E7C8', '#E9D3A6', '#D9BC8E', '#C9A36A', '#FFFFFF'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const star = (x, y, r) => `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
+
   function pluck(a) {
     H.state = 'falling';
     sign.classList.add('is-plucked');
@@ -299,21 +314,68 @@
       sp.vx -= H.dir.x * 5 * w; sp.vy -= H.dir.y * 7 * w; sp.vr += (i % 2 ? 1 : -1) * 4 * w;
     });
     gsap.to(H, { alpha: 0, duration: 1.1, ease: 'power1.in', onComplete: () => { H.state = 'gone'; hairPath.setAttribute('d', ''); } });
-    for (let i = 0; i < 3; i++) {
+
+    // ふわっと灯る、シャンパンゴールドの光
+    const glow = document.createElementNS(NS, 'circle');
+    glow.setAttribute('cx', a.x); glow.setAttribute('cy', a.y); glow.style.fill = 'url(#xvGlow)'; glow.style.stroke = 'none';
+    rings.appendChild(glow);
+    gsap.fromTo(glow, { attr: { r: 4 }, opacity: 1 }, { attr: { r: reduced ? 40 : 110 }, opacity: 0, duration: 2, ease: 'expo.out', onComplete: () => glow.remove() });
+
+    // 細い金の輪が、ゆっくり2重に広がる
+    for (let i = 0; i < 2; i++) {
       const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', a.x);
-      c.setAttribute('cy', a.y);
+      c.setAttribute('cx', a.x); c.setAttribute('cy', a.y); c.style.stroke = 'url(#xvGold)'; c.style.fill = 'none';
       rings.appendChild(c);
-      gsap.fromTo(c, { attr: { r: 2 }, opacity: 1, strokeWidth: 1.6 },
-        { attr: { r: 50 + i * 34 }, opacity: 0, strokeWidth: 0.3, duration: 1.2, delay: i * 0.12, ease: 'expo.out', onComplete: () => c.remove() });
+      gsap.fromTo(c, { attr: { r: 3 }, opacity: 0.95, strokeWidth: 1.2 },
+        { attr: { r: 70 + i * 60 }, opacity: 0, strokeWidth: 0.25, duration: 1.8, delay: i * 0.18, ease: 'expo.out', onComplete: () => c.remove() });
     }
-    gsap.delayedCall(reduced ? 0.4 : 1.3, showCard);
+
+    if (!reduced) {
+      // 金の粉：はじけて、ゆっくり舞い上がりながら瞬いて消える
+      for (let i = 0; i < 46; i++) {
+        const d = document.createElementNS(NS, 'circle');
+        const ang = rnd(0, Math.PI * 2), dist = rnd(24, 120);
+        d.setAttribute('cx', a.x); d.setAttribute('cy', a.y);
+        d.setAttribute('r', rnd(0.8, 2.4).toFixed(2));
+        d.style.fill = GOLD[i % GOLD.length]; d.style.stroke = 'none';
+        rings.appendChild(d);
+        const dur = rnd(1.6, 2.6);
+        gsap.fromTo(d, { x: 0, y: 0, opacity: 1 }, {
+          x: Math.cos(ang) * dist, y: Math.sin(ang) * dist * 0.7 - rnd(20, 70),
+          duration: dur, ease: 'power3.out', onComplete: () => d.remove()
+        });
+        gsap.to(d, { opacity: 0, duration: dur * 0.45, delay: dur * 0.55, ease: 'power1.in' });
+        gsap.to(d, { attr: { r: 0.3 }, duration: 0.18, repeat: 5, yoyo: true, delay: rnd(0.2, 0.9), ease: 'sine.inOut' });
+      }
+      // ところどころに、きらっと光る十字の星
+      for (let i = 0; i < 6; i++) {
+        const st = document.createElementNS(NS, 'path');
+        const x = a.x + rnd(-70, 70), y = a.y + rnd(-60, 30), r = rnd(4, 8);
+        st.setAttribute('d', star(x, y, r)); st.setAttribute('fill', i % 2 ? '#F6E7C8' : '#FFFFFF');
+        st.style.transformOrigin = `${x}px ${y}px`;
+        rings.appendChild(st);
+        gsap.fromTo(st, { scale: 0, rotate: -45, opacity: 0 }, {
+          scale: 1, rotate: 45, opacity: 1, duration: 0.45, delay: 0.15 + i * 0.12, ease: 'back.out(2)',
+          onComplete: () => gsap.to(st, { scale: 0, opacity: 0, duration: 0.5, ease: 'power2.in', onComplete: () => st.remove() })
+        });
+      }
+    }
+    gsap.delayedCall(reduced ? 0.4 : 1.5, showCard);
   }
 
+  const cardParts = () => card.querySelectorAll('.secret__en, .secret__lead, .secret__body, .secret__close, .secret__note, .secret__btn');
   function showCard() {
     secret.hidden = false;
-    if (reduced) gsap.fromTo(card, { opacity: 0 }, { opacity: 1, duration: 0.3 });
-    else gsap.fromTo(card, { y: 30, opacity: 0, filter: 'blur(6px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out' });
+    card.classList.remove('is-shown');
+    if (reduced) {
+      gsap.fromTo(card, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    } else {
+      gsap.fromTo(secret, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out' });
+      gsap.fromTo(card, { y: 28, scale: 0.97, opacity: 0, filter: 'blur(8px)' },
+        { y: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.3, ease: 'expo.out', onComplete: () => card.classList.add('is-shown') });
+      gsap.fromTo('.secret__seal', { scale: 0.3, rotate: -40, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 1, delay: 0.3, ease: 'back.out(1.8)' });
+      gsap.fromTo(cardParts(), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, delay: 0.45, stagger: 0.09, ease: 'power3.out' });
+    }
     closeBtn.focus({ preventScroll: true });
   }
 
