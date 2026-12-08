@@ -442,3 +442,36 @@ main, .footer { position: relative; z-index: 1; }
 .score__stars { color: #C9A063; font-size: 17px; letter-spacing: .14em; line-height: 1.4; }
 .score__label { font-size: 12px; color: var(--muted); letter-spacing: .06em; }
 .score__label strong { color: var(--ink); font-size: 14px; }
+
+/* ---------- ヘッダーのLINE予約：白っぽいガラスの丸ボタンに、LINEの緑のアイコン ---------- */
+.header__line {
+  gap: 8px; min-height: 42px; padding: 0 16px 0 6px;
+  border: 1px solid rgba(150, 89, 74, .28);
+  background: rgba(255, 255, 255, .72); color: var(--ink);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font: 600 12.5px/1 var(--sans); letter-spacing: .12em;
+  box-shadow: 0 10px 24px -16px rgba(150, 89, 74, .55);
+  transition: background-color .35s var(--ease-out), border-color .35s var(--ease-out), box-shadow .35s var(--ease-out), translate .35s var(--ease-out);
+}
+.header__line::before { content: none; }
+.header__line-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--line-green); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.header__line-icon svg { width: 17px; height: 17px; translate: 0 .5px; }
+.header__line:hover { background: var(--white); border-color: rgba(150, 89, 74, .5); box-shadow: 0 14px 28px -16px rgba(150, 89, 74, .6); translate: 0 -1px; }
+.header__line:active { translate: 0 0; scale: .98; }
+
+/* メニュー内・PCのヘッダーの「LINEで予約する」も同じ見た目に */
+.header__nav .header__cta {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 26px 8px 8px;
+  border: 1px solid rgba(150, 89, 74, .28); background: rgba(255, 255, 255, .72); color: var(--ink);
+  font-weight: 600; letter-spacing: .1em;
+  box-shadow: 0 10px 24px -16px rgba(150, 89, 74, .55);
+  transition: background-color .35s var(--ease-out), border-color .35s var(--ease-out), translate .35s var(--ease-out);
+}
+.header__nav .header__cta .header__line-icon { width: 34px; height: 34px; }
+.header__nav .header__cta .header__line-icon svg { width: 19px; height: 19px; }
+@media (min-width: 1024px) {
+  .header__nav .header__cta { padding: 6px 20px 6px 6px; }
+  .header__nav .header__cta .header__line-icon { width: 30px; height: 30px; }
+  .header__nav .header__cta .header__line-icon svg { width: 17px; height: 17px; }
+}
+.header__nav .header__cta:hover { background: var(--white); border-color: rgba(150, 89, 74, .5); translate: 0 -1px; }
