@@ -554,3 +554,10 @@ main, .footer { position: relative; z-index: 1; }
 /* 口コミを書く */
 .reviews__write { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 40px; text-align: center; }
 .reviews__write p { margin: 0; font-size: 13px; line-height: 1.9; color: var(--muted); }
+
+/* 評価：Googleマップの口コミへ飛べる */
+a.score { color: inherit; text-decoration: none; border-radius: 12px; transition: opacity .3s var(--ease-out); }
+a.score:hover { opacity: .8; }
+.score__more { margin-top: 6px !important; font-size: 12px; font-weight: 700; color: var(--rose-ink); letter-spacing: .06em; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(150, 89, 74, .4); }
+.score__more span { display: inline-block; margin-left: .4em; text-decoration: none; transition: translate .3s var(--ease-out); }
+a.score:hover .score__more span { translate: 3px 0; }
