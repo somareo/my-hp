@@ -551,9 +551,6 @@ main, .footer { position: relative; z-index: 1; }
 .chat-nav { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .chat-nav__chip { box-shadow: 0 6px 16px -10px rgba(150, 89, 74, .45); }
 
-/* 口コミを書く */
-.reviews__write { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 40px; text-align: center; }
-.reviews__write p { margin: 0; font-size: 13px; line-height: 1.9; color: var(--muted); }
 
 /* 評価：Googleマップの口コミへ飛べる */
 a.score { color: inherit; text-decoration: none; border-radius: 12px; transition: opacity .3s var(--ease-out); }
