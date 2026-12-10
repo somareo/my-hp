@@ -19,6 +19,8 @@ window.XAVIL = {
     line: 'https://lin.ee/MKwJnUd', // 公式LINE（@697bbaih）の友だち追加リンク
     instagram: 'https://www.instagram.com/salon_xavil/',
     map: 'https://www.google.com/maps/search/?api=1&query=Salon%20Xavil%20%E5%BE%B3%E5%B3%B6',
+    // 口コミを書くリンク。Googleビジネスプロフィールの「クチコミを依頼」で出るURL（g.page/r/…/review）がわかったら差し替える
+    review: 'https://www.google.com/maps/search/?api=1&query=Salon%20Xavil%20%E5%BE%B3%E5%B3%B6',
     mapEmbed:
       'https://maps.google.com/maps?q=' +
       encodeURIComponent('徳島県徳島市秋田町4丁目40') +
